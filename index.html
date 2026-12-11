@@ -119,6 +119,16 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
 #dictado-original-zona{background:var(--soft);border:1px dashed var(--border);border-radius:10px;padding:10px 14px;margin-top:10px}
 #dictado-original-texto{margin:4px 0;white-space:pre-wrap}
 .conv-original{color:var(--muted);font-size:.88rem;margin:2px 0 8px}
+.resumen-visual{background:#fff;border:2px solid var(--brand);border-radius:var(--radius);padding:18px;margin:14px 0;text-align:left}
+.resumen-visual h4{margin:0 0 4px;font-size:1.25rem;color:var(--brand-dark)}
+.resumen-visual .resumen-cliente{font-size:1.05rem;font-weight:700;margin:0 0 10px}
+.resumen-visual ul{margin:8px 0;padding-left:22px}
+.resumen-visual li{margin:4px 0}
+.resumen-visual .resumen-montos{border-top:1px solid var(--border);margin-top:12px;padding-top:10px}
+.resumen-visual .resumen-montos p{margin:5px 0;font-size:1.05rem}
+.resumen-visual .resumen-total{font-size:1.45rem;font-weight:850;color:var(--brand-dark)}
+.resumen-visual .moneda-clara{font-weight:850;background:#fff3d6;border:1px solid var(--accent);border-radius:8px;padding:1px 8px;white-space:nowrap}
+#copiar-confirmacion{font-weight:750;color:var(--brand-dark)}
 .conv-original summary{cursor:pointer}
 @media print{
   header.top,nav.main,.no-print,#msg,footer .no-print{display:none!important}
@@ -147,7 +157,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
 <!-- ============ LANDING ============ -->
 <section id="view-home">
   <div class="hero">
-    <p class="badge-v2">v3 voz natural · viñetas profesionales</p>
+    <p class="badge-v2">v4 voz natural · resumen en pantalla</p>
     <h1>Que ningún cliente te diga <em>“eso ya estaba incluido”</em>.</h1>
     <p class="lead">Escribe o dicta el trabajo en español, como se lo dirías a tu cuadrilla. QuedóFirmado lo convierte en un link claro —en español o en inglés— para que tu cliente lo acepte desde su celular antes de que empieces.</p>
     <p class="frase">“El cliente pidió cambios a mitad de obra y al final no quiso pagarlos porque ‘ya estaban incluidos’.” Si te ha pasado, esto es para ti.</p>
@@ -241,6 +251,10 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
         <h3>🎙 Conversación por voz</h3>
         <p id="conv-progreso" class="ayuda" aria-live="polite"></p>
         <p id="conv-pregunta"></p>
+        <div id="conv-resumen" class="resumen-visual oculto" aria-live="polite"></div>
+        <div class="acciones">
+          <button type="button" class="btn sec oculto" id="btn-escuchar-resumen">🔊 Escuchar resumen (opcional)</button>
+        </div>
         <p id="conv-transcripcion"></p>
         <p id="conv-estado"></p>
         <div id="conv-historial" aria-label="Historial de la conversación"></div>
@@ -258,7 +272,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
       </div>
       <div class="fila dos no-print">
         <div>
-          <label for="f-voz">Voz para el resumen hablado <span class="opcional">(ajustes)</span></label>
+          <label for="f-voz">Voz opcional para escuchar el resumen <span class="opcional">(ajustes)</span></label>
           <select id="f-voz"><option value="">Automática (la mejor en español)</option></select>
         </div>
         <div>
@@ -266,7 +280,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
           <button type="button" class="btn sec" id="btn-voz-muestra">Escuchar muestra</button>
         </div>
       </div>
-      <p class="ayuda">Las preguntas fijas suenan con voz grabada; el resumen usa la voz elegida aquí. Tu elección se guarda en este navegador.</p>
+      <p class="ayuda">Las preguntas y los avisos suenan con voz grabada. El resumen se muestra en pantalla, sin voz robot; solo se escucha con la voz del navegador elegida aquí si tocas «Escuchar resumen». Tu elección se guarda en este navegador.</p>
       <label for="f-texto">O dicta / escribe el trabajo en español de corrido</label>
       <textarea id="f-texto" placeholder="Ej. Remodelar baño completo: demoler azulejo, instalar regadera nueva y mueble de lavabo. Total 8500, anticipo 3000. No incluye plomería mayor ni permisos."></textarea>
       <div class="acciones">
@@ -317,8 +331,8 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
         <div>
           <label for="f-moneda">Moneda</label>
           <select id="f-moneda">
+            <option value="MXN" selected>MXN (pesos mexicanos)</option>
             <option value="USD">USD (dólares)</option>
-            <option value="MXN">MXN (pesos mexicanos)</option>
             <option value="EUR">EUR (euros)</option>
             <option value="GTQ">GTQ (quetzales)</option>
             <option value="PEN">PEN (soles)</option>
@@ -351,12 +365,15 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
         <p id="link-out" aria-label="Link generado"></p>
         <div class="aviso oculto" id="aviso-fotos"></div>
         <div class="acciones">
-          <button type="button" class="btn sec" id="btn-copiar">Copiar link</button>
           <a class="btn wa" id="btn-wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <button type="button" class="btn sec" id="btn-compartir">Compartir</button>
+          <button type="button" class="btn sec" id="btn-copiar">Copiar link</button>
           <button type="button" class="btn sec" id="btn-vista-cliente">Ver como lo ve el cliente</button>
           <button type="button" class="btn sec" id="btn-crear-otro">Crear otro documento</button>
         </div>
-        <p class="ayuda">El documento queda guardado en tu expediente con estado “enviado”. El link lleva los datos dentro de él: no necesitas cuenta ni servidor.</p>
+        <p class="ayuda" id="wa-ayuda">Se abrirá WhatsApp para elegir el contacto; el mensaje ya va escrito.</p>
+        <p id="copiar-confirmacion" class="oculto" aria-live="polite"></p>
+        <p class="ayuda">El documento queda en tu expediente como borrador y pasa a “enviado” cuando tocas Enviar por WhatsApp o Compartir. El link lleva los datos dentro de él: no necesitas cuenta ni servidor.</p>
       </div>
     </div>
   </form>
@@ -385,7 +402,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
 
 <footer>
   <p><strong>QuedóFirmado</strong> genera un registro de aceptación entre tú y tu cliente. No es asesoría legal ni sustituye un contrato revisado por un abogado; si el trabajo es grande, vale la pena que un profesional revise tus términos.</p>
-  <p><strong>QuedóFirmado v3 voz natural · viñetas profesionales</strong> — preguntas con voz grabada, conceptos en viñetas claras y link directo al confirmar.</p>
+  <p><strong>QuedóFirmado v4 voz natural · resumen en pantalla</strong> — preguntas con voz grabada, resumen visual sin voz robot, moneda en pesos por defecto y link directo al confirmar.</p>
   <p>Nombre e identidad en verificación (marca por verificar). Tus documentos y fotos se guardan localmente en tu navegador; el link del cliente lleva los datos del documento dentro del propio link.</p>
 </footer>
 </main>
@@ -408,14 +425,28 @@ function mensaje(texto, esError){
   clearTimeout(msgTimer);
   msgTimer = setTimeout(()=>{ m.className = ""; }, 6000);
 }
+/* v4: en español y sin moneda explícita el default es MXN (pesos),
+   nunca USD. USD solo si se dice dólares/USD o se elige a mano. */
+const MONEDA_DEFECTO = "MXN";
+const NOMBRE_MONEDA = {MXN:"pesos", USD:"dólares", EUR:"euros",
+  GTQ:"quetzales", PEN:"soles", COP:"pesos colombianos",
+  ARS:"pesos argentinos", CLP:"pesos chilenos"};
 function fmtMonto(n, moneda, idioma){
   const num = Number(n);
   if(!isFinite(num)) return "—";
   try{
     return new Intl.NumberFormat(idioma === "en" ? "en-US" : "es-MX",
-      {style:"currency", currency: moneda || "USD"}).format(num);
-  }catch(e){ return (moneda||"") + " " + num.toFixed(2); }
+      {style:"currency", currency: moneda || MONEDA_DEFECTO}).format(num);
+  }catch(e){ return (moneda || MONEDA_DEFECTO) + " " + num.toFixed(2); }
 }
+/* Moneda inequívoca para resumen/saldo: "$9,000.00 MXN — pesos" */
+function fmtMontoClaro(n, moneda, idioma){
+  const cod = moneda || MONEDA_DEFECTO;
+  const nombre = NOMBRE_MONEDA[cod];
+  return fmtMonto(n, cod, idioma) + " " + cod +
+    (nombre && idioma !== "en" ? " — " + nombre : "");
+}
+window.fmtMontoClaro = fmtMontoClaro;
 function fmtFecha(iso, idioma){
   if(!iso) return "—";
   const d = new Date(iso.length === 10 ? iso + "T12:00:00" : iso);
@@ -465,8 +496,8 @@ const T = {
     descNota:"Descripción tal como la escribió el contratista.",
     aviso:"Este documento es un registro de aceptación entre las partes. No es asesoría legal.",
     fotos:"Fotos", sinWhatsapp:"El contratista no dejó WhatsApp en este documento; comparte el código de confirmación por tu medio habitual.",
-    msgWa:(d,cod,nombre)=>"Hola, acepté el documento de " + (d.negocio||"") + " (" + T.es[d.tipo] + ") por " + fmtMonto(d.monto,d.moneda,"es") + ". Soy " + nombre + ". Código de confirmación: " + cod,
-    msgEnviar:(d,link)=>"Hola " + (d.cliente||"") + ", te comparto el documento de " + (d.negocio||"") + ": " + T.es[d.tipo] + " por " + fmtMonto(d.monto,d.moneda,"es") + ". Puedes revisarlo y aceptarlo aquí: " + link
+    msgWa:(d,cod,nombre)=>"Hola, acepté el documento de " + (d.negocio||"") + " (" + T.es[d.tipo] + ") por " + fmtMontoClaro(d.monto,d.moneda,"es") + ". Soy " + nombre + ". Código de confirmación: " + cod,
+    msgEnviar:(d,link)=>"Hola " + (d.cliente||"") + ", te comparto el documento de " + (d.negocio||"") + ": " + T.es[d.tipo] + " por " + fmtMontoClaro(d.monto,d.moneda,"es") + ". Puedes revisarlo y aceptarlo aquí: " + link
   },
   en:{
     propuesta:"Work proposal", cambio:"Change order (extra work)", entrega:"Delivery / completion record",
@@ -481,8 +512,8 @@ const T = {
     descNota:"Description as written by the contractor.",
     aviso:"This document is a record of acceptance between the parties. It is not legal advice.",
     fotos:"Photos", sinWhatsapp:"The contractor did not include a WhatsApp number in this document; please share the confirmation code through your usual channel.",
-    msgWa:(d,cod,nombre)=>"Hi, I accepted the document from " + (d.negocio||"") + " (" + T.en[d.tipo] + ") for " + fmtMonto(d.monto,d.moneda,"en") + ". I'm " + nombre + ". Confirmation code: " + cod,
-    msgEnviar:(d,link)=>"Hi " + (d.cliente||"") + ", here is the document from " + (d.negocio||"") + ": " + T.en[d.tipo] + " for " + fmtMonto(d.monto,d.moneda,"en") + ". You can review and accept it here: " + link
+    msgWa:(d,cod,nombre)=>"Hi, I accepted the document from " + (d.negocio||"") + " (" + T.en[d.tipo] + ") for " + fmtMontoClaro(d.monto,d.moneda,"en") + ". I'm " + nombre + ". Confirmation code: " + cod,
+    msgEnviar:(d,link)=>"Hi " + (d.cliente||"") + ", here is the document from " + (d.negocio||"") + ": " + T.en[d.tipo] + " for " + fmtMontoClaro(d.monto,d.moneda,"en") + ". You can review and accept it here: " + link
   }
 };
 const TIPO_ES = {propuesta:"Propuesta / alcance", cambio:"Cambio extra", entrega:"Acta de entrega"};
@@ -522,8 +553,19 @@ const ETIQUETAS_EXTRACCION = {tipo:"tipo", cliente:"cliente", negocio:"negocio",
   conceptos:"conceptos", total:"monto", anticipo:"anticipo", moneda:"moneda",
   vigencia:"vigencia", exclusiones:"qué no incluye", idioma:"idioma", notas:"notas"};
 const camposDirty = new Set();
+/* v4: campos elegidos A MANO por el usuario (evento real input/change o
+   moneda de un documento guardado). Se distinguen de los dirty
+   programáticos de la conversación: una moneda manual se respeta cuando
+   el dictado solo trae "$9000" sin moneda; una moneda dicha en voz alta
+   ("pesos"/"dólares") sí la actualiza en la conversación. */
+const camposManuales = new Set();
+/* Texto que había cuando se eligió la moneda a mano: si el dictado libre
+   cambia después y dice otra moneda, la dicha gana; la re-extracción al
+   generar con el mismo texto no pisa la elección manual. */
+let textoAlElegirMoneda = null;
 let fotosActuales = [];   /* dataURLs reducidas */
 let linkActual = "";
+let mensajeCompartirActual = "";
 
 function leerFormulario(){
   return {
@@ -557,7 +599,7 @@ function llenarFormulario(d){
   $("f-conceptos").value = (d.conceptos || []).join("\n");
   $("f-monto").value = d.monto || "";
   $("f-anticipo").value = d.anticipo || "";
-  $("f-moneda").value = d.moneda || "USD";
+  $("f-moneda").value = d.moneda || MONEDA_DEFECTO;
   $("f-vigencia").value = d.vigencia || "";
   $("f-noincluye").value = (d.noIncluye || []).join("\n");
   $("f-notas").value = d.notas || "";
@@ -565,6 +607,10 @@ function llenarFormulario(d){
   /* Documento ya guardado/ejemplo: sus valores quedan protegidos (dirty)
      de la auto-extracción; documento nuevo en blanco: todo extraíble. */
   camposDirty.clear();
+  camposManuales.clear();
+  /* La moneda de un documento guardado/ejemplo (o conservada al crear
+     otro) es una elección vigente: el "$9000" sin moneda no la pisa. */
+  if(d.moneda){ camposManuales.add("f-moneda"); textoAlElegirMoneda = $("f-texto").value; }
   if(d.id){
     Object.keys(CAMPOS_EXTRAIBLES).forEach(clave => {
       const el = $(CAMPOS_EXTRAIBLES[clave]);
@@ -577,15 +623,35 @@ function llenarFormulario(d){
   actualizarSaldo();
   $("link-zona").classList.add("oculto");
   linkActual = "";
+  mensajeCompartirActual = "";
+  const btnWaReset = $("btn-wa"); if(btnWaReset) btnWaReset.href = "#";
+  const confReset = $("copiar-confirmacion");
+  if(confReset){ confReset.textContent = ""; confReset.classList.add("oculto"); }
 }
 function actualizarSaldo(){
   const monto = parseFloat($("f-monto").value) || 0;
   const anticipo = parseFloat($("f-anticipo").value) || 0;
   const moneda = $("f-moneda").value;
   $("saldo-ayuda").textContent = monto > 0
-    ? "Saldo al entregar: " + fmtMonto(Math.max(monto - anticipo, 0), moneda, "es")
+    ? "Saldo al entregar: " + fmtMontoClaro(Math.max(monto - anticipo, 0), moneda, "es")
     : "";
 }
+/* v4 QA: si el usuario edita cualquier dato DESPUÉS de generar, el link
+   y el href de WhatsApp viejos dejan de ser válidos (mandarían datos
+   distintos a los de pantalla). Se invalidan hasta regenerar; copiar/
+   compartir quedan sin efecto porque linkActual queda vacío. */
+function invalidarLinkPorEdicion(){
+  if(!linkActual) return;
+  linkActual = "";
+  mensajeCompartirActual = "";
+  const btnWa = $("btn-wa"); if(btnWa) btnWa.href = "#";
+  const out = $("link-out");
+  if(out) out.textContent = "⚠️ Cambiaste datos después de generar. Toca “Generar link del cliente” otra vez para actualizar el link y WhatsApp.";
+  const conf = $("copiar-confirmacion");
+  if(conf){ conf.textContent = ""; conf.classList.add("oculto"); }
+  mensaje("Cambiaste datos: genera el link otra vez antes de enviarlo.", true);
+}
+window.invalidarLinkPorEdicion = invalidarLinkPorEdicion;
 
 
 /* ================= Limpieza profesional del dictado (tipo Gboard) =================
@@ -1297,6 +1363,12 @@ function aplicarExtraccion(p, opciones){
     if(isFinite(base) && base > 0)
       valores.anticipo = Math.round(base * p.anticipoPct) / 100;
   }
+  /* v4: monto sin moneda explícita ("$9000", el SR se comió "pesos") en
+     español = MXN, salvo que la moneda se haya elegido a mano o venga
+     protegida de la conversación/documento. */
+  if(valores.total != null && !valores.moneda &&
+     !camposManuales.has("f-moneda") && !camposDirty.has("f-moneda"))
+    valores.moneda = MONEDA_DEFECTO;
   const aplicadas = [];
   Object.keys(CAMPOS_EXTRAIBLES).forEach(clave => {
     if(opciones.solo && opciones.solo.indexOf(clave) < 0) return;
@@ -1305,19 +1377,22 @@ function aplicarExtraccion(p, opciones){
     if(typeof document === "undefined") return;
     const el = $(CAMPOS_EXTRAIBLES[clave]);
     if(!el) return;
-    if(!opciones.forzar && camposDirty.has(el.id)) return;
+    if(!opciones.forzar && camposDirty.has(el.id) &&
+       !(clave === "moneda" && p.moneda && opciones.monedaExplicitaGana)) return;
     const nuevo = String(val);
     if(el.value === nuevo){
       /* Respuesta de conversación que coincide con el valor ya en pantalla
          (p. ej. tipo "propuesta" por defecto): igual queda protegida de
          la auto-extracción posterior (QA v2) */
       if(opciones.marcarDirtyDespues) camposDirty.add(el.id);
+      if(clave === "moneda" && p.moneda) camposManuales.add(el.id);
       return;
     }
     el.value = nuevo;
     aplicadas.push(ETIQUETAS_EXTRACCION[clave]);
     resaltarCampo(el);
     if(opciones.marcarDirtyDespues) camposDirty.add(el.id);
+    if(clave === "moneda" && p.moneda) camposManuales.add(el.id);
   });
   if(typeof document !== "undefined" && $("f-monto")) actualizarSaldo();
   return aplicadas;
@@ -1328,7 +1403,7 @@ function resaltarCampo(el){
   el.classList.add("recien-extraido");
   setTimeout(() => el.classList.remove("recien-extraido"), 2600);
 }
-function extraerDelTexto(silencioso, forzar){
+function extraerDelTexto(silencioso, forzar, desdeGenerar){
   const texto = $("f-texto").value;
   const indicador = $("extraido-indicador");
   if(!texto.trim()){
@@ -1336,7 +1411,11 @@ function extraerDelTexto(silencioso, forzar){
     return [];
   }
   if(forzar) camposDirty.clear();
-  const aplicadas = aplicarExtraccion(parseDictado(texto), {forzar: !!forzar});
+  const aplicadas = aplicarExtraccion(parseDictado(texto), {forzar: !!forzar,
+    /* Al generar, la re-extracción jamás pisa la moneda manual aunque
+       el texto diga otra (regresión m3); dictar/editar texto sí. */
+    monedaExplicitaGana: !desdeGenerar &&
+      (textoAlElegirMoneda === null || texto !== textoAlElegirMoneda)});
   if(indicador){
     if(aplicadas.length){
       indicador.textContent = "✓ extraído: " + aplicadas.join(", ");
@@ -1362,13 +1441,33 @@ function programarExtraccion(){
   extraccionTimer = setTimeout(() => extraerDelTexto(true, false), 600);
 }
 (function initExtraccionAuto(){
+  /* Edición a mano: marca dirty/manual, invalida un link ya generado
+     (href obsoleto) y, si la tarjeta de resumen está visible, la
+     re-renderiza para que tarjeta/resumen/link nunca diverjan. */
+  const alEditarCampo = el => () => {
+    camposDirty.add(el.id); camposManuales.add(el.id);
+    invalidarLinkPorEdicion();
+    const zona = $("conv-resumen");
+    if(zona && !zona.classList.contains("oculto") &&
+       typeof renderResumenVisual === "function") renderResumenVisual();
+  };
   Object.keys(CAMPOS_EXTRAIBLES).forEach(clave => {
     const el = $(CAMPOS_EXTRAIBLES[clave]);
     if(!el) return;
-    el.addEventListener("input", () => camposDirty.add(el.id));
-    el.addEventListener("change", () => camposDirty.add(el.id));
+    el.addEventListener("input", alEditarCampo(el));
+    el.addEventListener("change", alEditarCampo(el));
+  });
+  ["f-whatsapp", "f-texto"].forEach(id => {
+    const el = $(id);
+    if(el) el.addEventListener("input", () => invalidarLinkPorEdicion());
   });
   $("f-texto").addEventListener("input", programarExtraccion);
+  const selMoneda = $("f-moneda");
+  if(selMoneda){
+    const registrarEleccion = () => { textoAlElegirMoneda = $("f-texto").value; };
+    selMoneda.addEventListener("input", registrarEleccion);
+    selMoneda.addEventListener("change", registrarEleccion);
+  }
 })();
 
 /* ================= Diagnóstico de voz ================= */
@@ -1517,24 +1616,34 @@ const ConversacionVoz = {
   resumenTexto(){
     const d = this.datos;
     const campo = id => (typeof document !== "undefined" && $(id)) ? $(id).value.trim() : "";
-    const tipo = d.tipo || campo("f-tipo") || "propuesta";
-    const cliente = d.cliente || campo("f-cliente");
+    /* v4 QA: mandan los campos EN PANTALLA (igual que la tarjeta visual
+       y que el link de leerFormulario). Antes mandaba this.datos y si el
+       usuario cambiaba moneda/monto a mano en la confirmación, el
+       resumen hablado divergía de la tarjeta y del link. datos solo es
+       respaldo si el campo está vacío. Exclusiones: el campo manda tal
+       cual ("nada" lo deja vacío y no resucita lo prellenado, QA v2). */
+    const tipo = campo("f-tipo") || d.tipo || "propuesta";
+    const cliente = campo("f-cliente") || d.cliente || "";
     const conceptos = profesionalizarConceptos(
-      (d.conceptos && d.conceptos.length) ? d.conceptos : campo("f-conceptos"));
-    const total = d.total != null ? d.total : parseFloat(campo("f-monto"));
-    const moneda = d.moneda || campo("f-moneda") || "USD";
-    const anticipo = d.anticipo != null ? d.anticipo : parseFloat(campo("f-anticipo"));
-    /* exclusiones=[] explícito ("nada") gana sobre el campo prellenado (QA v2) */
-    const excl = Array.isArray(d.exclusiones) ? d.exclusiones
-      : campo("f-noincluye").split("\n").filter(Boolean);
-    const vigencia = d.vigenciaFecha || campo("f-vigencia");
+      campo("f-conceptos") ? campo("f-conceptos") : (d.conceptos || []));
+    const total = campo("f-monto") !== "" ? parseFloat(campo("f-monto"))
+      : (d.total != null ? d.total : NaN);
+    const moneda = campo("f-moneda") || d.moneda || MONEDA_DEFECTO;
+    const anticipo = campo("f-anticipo") !== "" ? parseFloat(campo("f-anticipo"))
+      : (d.anticipo != null ? d.anticipo : NaN);
+    const excl = campo("f-noincluye").split("\n").map(s => s.trim()).filter(Boolean);
+    const vigencia = campo("f-vigencia") || d.vigenciaFecha || "";
     let txt = "Resumen: " + (TIPO_ES[tipo] || tipo);
     if(cliente) txt += " para " + cliente;
     /* Cada viñeta como frase propia: el TTS hace pausa entre conceptos */
     if(conceptos.length) txt += ". Incluye: " + conceptos.join(". ") + ".";
     if(isFinite(total) && total > 0)
-      txt += (conceptos.length ? " Total " : ". Total ") + fmtMonto(total, moneda, "es");
-    if(isFinite(anticipo)) txt += ", anticipo " + fmtMonto(anticipo, moneda, "es");
+      txt += (conceptos.length ? " Total " : ". Total ") + fmtMontoClaro(total, moneda, "es");
+    if(isFinite(anticipo) && anticipo > 0){
+      txt += ", anticipo " + fmtMontoClaro(anticipo, moneda, "es");
+      if(isFinite(total) && total > anticipo)
+        txt += ", saldo al entregar " + fmtMontoClaro(total - anticipo, moneda, "es");
+    }
     if(excl.length) txt += ". No incluye: " + excl.join(", ");
     if(vigencia) txt += ". Vigencia hasta el " + fmtFecha(vigencia, "es");
     return txt + ".";
@@ -1649,6 +1758,14 @@ const ConversacionVoz = {
         if(num) p.total = num.valor;
       }
       if(p.total == null) return this._repreguntar("No capté el monto.");
+      /* v4 raíz del bug del video: "Va a quedar en $9000" sin la palabra
+         pesos (el SR la convirtió a $) quedaba en USD por el default.
+         Sin moneda explícita: MXN, salvo elección manual previa. */
+      if(!p.moneda){
+        p.moneda = (camposManuales.has("f-moneda") &&
+                    typeof document !== "undefined" && $("f-moneda"))
+          ? $("f-moneda").value : MONEDA_DEFECTO;
+      }
       return this._avanzar(this._aplicar(p, ["total","moneda"]));
     }
     if(paso.id === "anticipo"){
@@ -1671,7 +1788,10 @@ const ConversacionVoz = {
       }
       if(p.anticipo == null && p.anticipoPct == null)
         return this._repreguntar("No capté el anticipo.");
-      return this._avanzar(this._aplicar(p, ["anticipo"]));
+      /* Si el anticipo trae moneda dicha ("cuatro mil pesos") también se
+         aplica; si no trae, no se toca la del monto. */
+      return this._avanzar(this._aplicar(p,
+        p.moneda ? ["anticipo","moneda"] : ["anticipo"]));
     }
     if(paso.id === "exclusiones"){
       if(/^(nada|ninguna|ninguno|todo incluido|todo esta incluido|no)$/.test(n)){
@@ -1718,11 +1838,13 @@ const ConversacionVoz = {
 window.ConversacionVoz = ConversacionVoz;
 
 /* ================= UI de voz: TTS + SR ================= */
-/* v3 VOZ NATURAL: las preguntas fijas suenan desde MP3 grabados
-   (audio/NN-nombre.mp3, ruta relativa: funciona en GitHub Pages y en
-   local) y el micrófono solo se abre tras el evento `ended`. Si el MP3
-   falla (error o no arranca en 4 s) se cae a speechSynthesis. El resumen
-   dinámico siempre va por speechSynthesis con la mejor voz en español. */
+/* v4 VOZ NATURAL: preguntas y avisos fijos suenan desde MP3 grabados
+   (audio/NN-nombre.mp3, ruta relativa) y el micrófono solo se abre tras
+   el evento `ended`. El resumen es VISUAL en pantalla (intro y cierre
+   pregrabados 15/16): NINGÚN speechSynthesis automático en el resumen
+   ni al generar el link (opciones.sinFallback = silencio si el MP3
+   falla, jamás voz robot). La voz del navegador solo suena si el
+   usuario toca «Escuchar resumen» o la muestra de ajustes. */
 const AUDIO_PASOS = {
   tipo:"audio/01-saludo-tipo.mp3", negocio:"audio/02-negocio.mp3",
   cliente:"audio/03-cliente.mp3", conceptos:"audio/04-trabajo.mp3",
@@ -1730,7 +1852,10 @@ const AUDIO_PASOS = {
   exclusiones:"audio/07-no-incluye.mp3", vigencia:"audio/08-vigencia.mp3",
   confirmacion:"audio/09-resumen.mp3", generar:"audio/10-genero-link.mp3",
   listo:"audio/11-listo.mp3", noEntendi:"audio/12-no-entendi.mp3",
-  detenido:"audio/13-detenido.mp3", corregir:"audio/14-corregir.mp3"
+  detenido:"audio/13-detenido.mp3", corregir:"audio/14-corregir.mp3",
+  resumenIntro:"audio/15-resumen-intro.mp3",
+  resumenCierre:"audio/16-resumen-cierre.mp3",
+  linkListo:"audio/17-link-listo.mp3"
 };
 window.AUDIO_PASOS = AUDIO_PASOS;
 let recConversacion = null, recDictado = null, hablarSeq = 0;
@@ -1814,6 +1939,11 @@ function reproducirAudioPaso(clave, textoFallback, alTerminar, opciones){
     if(resuelto || seq !== hablarSeq) return;
     resuelto = true;
     detenerAudioActual();
+    /* sinFallback (resumen y link generado): silencio, cero robot. */
+    if(opciones.sinFallback || !textoFallback){
+      if(alTerminar) alTerminar();
+      return;
+    }
     hablar(textoFallback, alTerminar);
   };
   const src = AUDIO_PASOS[clave];
@@ -1860,7 +1990,7 @@ function poblarVoces(){
   });
   if(btn && btn.addEventListener) btn.addEventListener("click", () => {
     detenerEscucha();
-    hablar("Hola, soy QuedóFirmado. Así se escuchará el resumen de tu documento.", null);
+    hablar("Hola, soy QuedóFirmado. Así se escuchará el resumen solo si tocas Escuchar resumen.", null);
   });
   poblarVoces();
   if(window.speechSynthesis)
@@ -1878,6 +2008,59 @@ function renderHistorialConv(){
   zona.scrollTop = zona.scrollHeight;
 }
 function estadoConv(texto){ const e = $("conv-estado"); if(e) e.textContent = texto; }
+/* v4: tarjeta visual del resumen (sin voz robot). Lee los campos ya
+   aplicados; la moneda se ve clarísima: "$9,000.00 MXN — pesos". */
+function renderResumenVisual(){
+  const zona = $("conv-resumen");
+  if(!zona) return;
+  const tipo = $("f-tipo").value || "propuesta";
+  const cliente = $("f-cliente").value.trim();
+  const negocio = $("f-negocio").value.trim();
+  const conceptos = profesionalizarConceptos($("f-conceptos").value);
+  const total = parseFloat($("f-monto").value);
+  const anticipo = parseFloat($("f-anticipo").value);
+  const moneda = $("f-moneda").value || MONEDA_DEFECTO;
+  const excl = $("f-noincluye").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  const vigencia = $("f-vigencia").value;
+  const montoHtml = (n) => {
+    const claro = fmtMontoClaro(n, moneda, "es");
+    const corte = claro.lastIndexOf(" " + moneda);
+    return corte > 0
+      ? esc(claro.slice(0, corte)) + ' <span class="moneda-clara">' +
+        esc(claro.slice(corte + 1)) + "</span>"
+      : esc(claro);
+  };
+  let html = "<h4>Resumen: " + esc(TIPO_ES[tipo] || tipo) + "</h4>";
+  if(cliente) html += '<p class="resumen-cliente">Cliente: ' + esc(cliente) + "</p>";
+  if(negocio) html += '<p class="ayuda">Negocio: ' + esc(negocio) + "</p>";
+  if(conceptos.length)
+    html += "<p><strong>Incluye:</strong></p><ul>" +
+      conceptos.map(c => "<li>" + esc(c) + "</li>").join("") + "</ul>";
+  html += '<div class="resumen-montos">';
+  if(isFinite(total) && total > 0)
+    html += '<p class="resumen-total">Total: ' + montoHtml(total) + "</p>";
+  if(isFinite(anticipo) && anticipo > 0){
+    html += "<p>Anticipo: " + montoHtml(anticipo) + "</p>";
+    if(isFinite(total) && total > anticipo)
+      html += "<p>Saldo al entregar: " + montoHtml(total - anticipo) + "</p>";
+  }
+  html += "</div>";
+  if(excl.length)
+    html += "<p><strong>No incluye:</strong></p><ul>" +
+      excl.map(c => "<li>" + esc(c) + "</li>").join("") + "</ul>";
+  if(vigencia)
+    html += "<p><strong>Vigencia:</strong> hasta el " +
+      esc(fmtFecha(vigencia, "es")) + "</p>";
+  zona.innerHTML = html;
+  zona.classList.remove("oculto");
+}
+window.renderResumenVisual = renderResumenVisual;
+function ocultarResumenVisual(){
+  const zona = $("conv-resumen");
+  if(zona) zona.classList.add("oculto");
+  const btn = $("btn-escuchar-resumen");
+  if(btn) btn.classList.add("oculto");
+}
 function mostrarPreguntaConv(pregunta){
   const q = $("conv-pregunta");
   if(q) q.textContent = pregunta;
@@ -1888,6 +2071,14 @@ function mostrarPreguntaConv(pregunta){
   const esConfirm = ConversacionVoz.activo && paso && paso.id === "confirmacion";
   $("btn-conv-si").classList.toggle("oculto", !esConfirm);
   $("btn-conv-no").classList.toggle("oculto", !esConfirm);
+  if(esConfirm){
+    renderResumenVisual();
+    $("btn-escuchar-resumen").classList.remove("oculto");
+    /* La pregunta en pantalla es corta: el detalle va en la tarjeta. */
+    if(q) q.textContent = "Revísalo en pantalla. ¿Genero el link? Di sí o no.";
+  } else {
+    ocultarResumenVisual();
+  }
   renderHistorialConv();
 }
 function cerrarPanelConversacion(textoPregunta, textoEstado, textoProgreso){
@@ -1900,6 +2091,7 @@ function cerrarPanelConversacion(textoPregunta, textoEstado, textoProgreso){
   const prog = $("conv-progreso"); if(prog && textoProgreso) prog.textContent = textoProgreso;
   if(textoEstado) estadoConv(textoEstado);
   ["btn-conv-si","btn-conv-no"].forEach(id => $(id).classList.add("oculto"));
+  ocultarResumenVisual();
   ["btn-conv-repetir","btn-conv-saltar","btn-conv-detener",
    "btn-conv-enviar","conv-texto"].forEach(id => { $(id).disabled = true; });
   $("btn-conversacion").disabled = false;
@@ -1926,17 +2118,26 @@ function preguntarYEscuchar(r){
     escucharRespuesta();
   };
   estadoConv("Preguntando…");
-  if(r.accion === "repreguntar"){
+  const esConfirmacion = r.paso === "confirmacion" ||
+    (paso && paso.id === "confirmacion");
+  if(esConfirmacion && r.accion !== "corregir"){
+    /* v4: intro pregrabada 15 + tarjeta visual + cierre pregrabado 16.
+       Cero speechSynthesis automático (sinFallback = silencio si el
+       MP3 falla); el micrófono se abre al terminar el cierre. */
+    renderResumenVisual();
+    const introYCierre = () =>
+      reproducirAudioPaso("resumenIntro", null, () =>
+        reproducirAudioPaso("resumenCierre", null, alTerminarPregunta,
+          {sinFallback:true}), {sinFallback:true});
+    if(r.accion === "repreguntar")
+      reproducirAudioPaso("noEntendi", null, introYCierre, {sinFallback:true});
+    else introYCierre();
+  } else if(r.accion === "repreguntar"){
     /* 12 no-entendí y luego la pregunta del paso; micrófono al final */
     reproducirAudioPaso("noEntendi", "No entendí.", () =>
       reproducirAudioPaso(r.paso, preguntaPaso, alTerminarPregunta));
   } else if(r.accion === "corregir" || r.paso === "corregir"){
     reproducirAudioPaso("corregir", preguntaPaso, alTerminarPregunta);
-  } else if(r.accion === "confirmar" || r.paso === "confirmacion"){
-    /* 09 intro grabada y luego el resumen dinámico por TTS (con pausas
-       por viñeta), esperando a que termine antes de escuchar. */
-    reproducirAudioPaso("confirmacion", "Este es el resumen de tu documento.", () =>
-      hablar(r.pregunta, alTerminarPregunta));
   } else {
     reproducirAudioPaso(r.paso, preguntaPaso, alTerminarPregunta);
   }
@@ -2008,7 +2209,12 @@ function manejarRespuestaConv(texto, opciones){
   }
 }
 function generarDesdeConversacion(){
-  detenerEscucha();   /* SR + TTS + audio de pregunta: todo detenido */
+  /* v4: al decir "sí" se cancela TODA voz en curso (speechSynthesis,
+     MP3 y micrófono) antes de generar; la confirmación es solo el
+     MP3 natural 17 o silencio, cero utterances synth automáticas. */
+  detenerEscucha();
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  detenerAudioActual();
   /* El negocio es opcional (paso saltable): ya no bloquea el link ni se
      pide después del "sí" (esa era la raíz del loop de v2). */
   const faltan = [];
@@ -2041,10 +2247,9 @@ function generarDesdeConversacion(){
     "Para otro documento toca “Crear otro documento”.",
     "Completado · link listo");
   if(zona) zona.scrollIntoView({behavior:"smooth", block:"center"});
-  /* Anuncios finales 10 y 11, sin reabrir el micrófono jamás. */
-  reproducirAudioPaso("generar", "Genero tu link.", () =>
-    reproducirAudioPaso("listo",
-      "¡Listo! Tu link está abajo, listo para copiar o mandar por WhatsApp.", null));
+  /* Confirmación única pregrabada 17, sin fallback robot y sin
+     reabrir el micrófono jamás. */
+  reproducirAudioPaso("linkListo", null, null, {sinFallback:true});
 }
 function iniciarConversacionUI(){
   detenerEscucha();
@@ -2066,6 +2271,18 @@ function iniciarConversacionUI(){
   $("btn-conv-repetir").addEventListener("click", () => manejarRespuestaConv("repetir"));
   $("btn-conv-saltar").addEventListener("click", () => manejarRespuestaConv("saltar"));
   $("btn-conv-si").addEventListener("click", () => manejarRespuestaConv("sí"));
+  /* Único speechSynthesis del resumen: lo pide el usuario a mano.
+     Al terminar, si sigue en confirmación, vuelve a escuchar sí/no. */
+  const btnEscucharResumen = $("btn-escuchar-resumen");
+  if(btnEscucharResumen) btnEscucharResumen.addEventListener("click", () => {
+    detenerEscucha();
+    estadoConv("Leyendo el resumen…");
+    hablar(ConversacionVoz.resumenTexto(), () => {
+      const paso = ConversacionVoz.pasoActual();
+      if(ConversacionVoz.activo && paso && paso.id === "confirmacion" &&
+         obtenerSR()) escucharRespuesta();
+    });
+  });
   $("btn-conv-no").addEventListener("click", () => manejarRespuestaConv("no"));
   $("btn-conv-detener").addEventListener("click", () => {
     detenerEscucha();
@@ -2209,6 +2426,7 @@ function renderFotos(){
   zona.querySelectorAll("[data-quitar-foto]").forEach(b => {
     b.addEventListener("click", () => {
       fotosActuales.splice(Number(b.getAttribute("data-quitar-foto")), 1);
+      invalidarLinkPorEdicion();
       renderFotos();
     });
   });
@@ -2229,6 +2447,7 @@ $("f-fotos").addEventListener("change", ev => {
       URL.revokeObjectURL(img.src);
       if(fotosActuales.length < 6){
         fotosActuales.push(c.toDataURL("image/jpeg", 0.72));
+        invalidarLinkPorEdicion();
         renderFotos();
       }
     };
@@ -2277,7 +2496,7 @@ $("btn-generar").addEventListener("click", () => {
   if(ConversacionVoz.activo && typeof cerrarPanelConversacion === "function")
     cerrarPanelConversacion("Generando tu link…",
       "Conversación cerrada al generar el link.", "Completado · link listo");
-  extraerDelTexto(true);
+  extraerDelTexto(true, false, true);
   /* Campo conceptos en viñetas profesionales antes de generar (editable:
      el usuario ve el resultado y puede ajustarlo y regenerar). */
   if($("f-conceptos").value.trim())
@@ -2287,7 +2506,11 @@ $("btn-generar").addEventListener("click", () => {
   const err = validarDoc(doc);
   if(err){ mensaje(err, true); return; }
   const previos = cargarDocs().find(d => d.id === doc.id);
-  doc.estado = (previos && previos.estado === "aceptado") ? "aceptado" : "enviado";
+  /* v4 QA: generar NO es enviar. Queda borrador (o conserva
+     enviado/aceptado/entregado si ya lo estaba) y pasa a "enviado"
+     solo al tocar WhatsApp o compartir con éxito. */
+  doc.estado = (previos && previos.estado && previos.estado !== "borrador")
+    ? previos.estado : "borrador";
   if(previos && previos.aceptacion) doc.aceptacion = previos.aceptacion;
   if(previos && previos.ejemplo) doc.ejemplo = true;
   currentId = doc.id;
@@ -2308,21 +2531,83 @@ $("btn-generar").addEventListener("click", () => {
   } else {
     aviso.classList.add("oculto");
   }
-  const idioma = doc.idioma === "en" ? "en" : "es";
-  $("btn-wa").href = "https://wa.me/?text=" + encodeURIComponent(T[idioma].msgEnviar(doc, r.link));
-  mensaje("Link generado y guardado en tu expediente como “enviado”. Mándalo por WhatsApp.");
+  actualizarBotonesCompartir(doc, r.link);
+  mensaje("Link generado. Mándalo por WhatsApp; al tocar enviar quedará como “enviado” en tu expediente.");
 });
-$("btn-copiar").addEventListener("click", async () => {
-  if(!linkActual) return;
-  try{ await navigator.clipboard.writeText(linkActual); mensaje("Link copiado. Pégalo donde quieras."); }
+function marcarEnviadoActual(){
+  if(!currentId || !linkActual) return;
+  const docs = cargarDocs();
+  const d = docs.find(x => x.id === currentId);
+  if(d && d.estado === "borrador"){
+    d.estado = "enviado";
+    guardarDocs(docs);
+    if(typeof renderExpediente === "function") renderExpediente();
+  }
+}
+window.marcarEnviadoActual = marcarEnviadoActual;
+$("btn-wa").addEventListener("click", marcarEnviadoActual);
+/* v4 WhatsApp robusto: el botón es un <a> con href wa.me y el mensaje
+   completo (link con su #d=) va en ?text= codificado con
+   encodeURIComponent (# viaja como %23 y al decodificar queda íntegro).
+   Navegación por href (sin popup bloqueable). El href
+   se actualiza cada vez que se genera/regenera el link. */
+function urlWhatsApp(doc, link){
+  const idioma = doc && doc.idioma === "en" ? "en" : "es";
+  return "https://wa.me/?text=" +
+    encodeURIComponent(T[idioma].msgEnviar(doc, link));
+}
+window.urlWhatsApp = urlWhatsApp;
+function actualizarBotonesCompartir(doc, link){
+  const idioma = doc && doc.idioma === "en" ? "en" : "es";
+  mensajeCompartirActual = T[idioma].msgEnviar(doc, link);
+  $("btn-wa").href = "https://wa.me/?text=" +
+    encodeURIComponent(mensajeCompartirActual);
+  const conf = $("copiar-confirmacion");
+  if(conf){ conf.textContent = ""; conf.classList.add("oculto"); }
+}
+window.actualizarBotonesCompartir = actualizarBotonesCompartir;
+async function copiarLinkActual(){
+  if(!linkActual) return false;
+  const confirmar = () => {
+    const conf = $("copiar-confirmacion");
+    if(conf){
+      conf.textContent = "✅ Link copiado. Pégalo donde quieras.";
+      conf.classList.remove("oculto");
+    }
+    mensaje("Link copiado. Pégalo donde quieras.");
+  };
+  try{ await navigator.clipboard.writeText(linkActual); confirmar(); return true; }
   catch(e){
     const ta = document.createElement("textarea");
     ta.value = linkActual; document.body.appendChild(ta);
     ta.select();
-    try{ document.execCommand("copy"); mensaje("Link copiado. Pégalo donde quieras."); }
-    catch(e2){ mensaje("No se pudo copiar automático; selecciona el link y cópialo a mano.", true); }
+    let ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e2){ ok = false; }
     ta.remove();
+    if(ok){ confirmar(); return true; }
+    mensaje("No se pudo copiar automático; selecciona el link y cópialo a mano.", true);
+    return false;
   }
+}
+$("btn-copiar").addEventListener("click", copiarLinkActual);
+$("btn-compartir").addEventListener("click", async () => {
+  if(!linkActual) return;
+  const texto = mensajeCompartirActual || linkActual;
+  if(navigator.share){
+    try{
+      await navigator.share({title:"QuedóFirmado", text:texto});
+      marcarEnviadoActual();
+      mensaje("Compartido. Si no se envió, usa WhatsApp o Copiar link.");
+      return;
+    }catch(e){
+      if(e && e.name === "AbortError"){
+        mensaje("Compartir cancelado. Puedes usar WhatsApp o Copiar link.");
+        return;
+      }
+      /* otro error: cae a copiar */
+    }
+  }
+  await copiarLinkActual();
 });
 $("btn-vista-cliente").addEventListener("click", () => {
   if(linkActual) location.hash = linkActual.split("#")[1] || "";
@@ -2351,7 +2636,7 @@ $("btn-crear-otro").addEventListener("click", () => {
   $("btn-conversacion").focus();
 });
 $("btn-nuevo").addEventListener("click", () => {
-  llenarFormulario({tipo:"propuesta", idioma:"es", moneda:"USD"});
+  llenarFormulario({tipo:"propuesta", idioma:"es", moneda:MONEDA_DEFECTO});
   mensaje("Documento nuevo en blanco.");
 });
 $("btn-extraer").addEventListener("click", () => extraerDelTexto(false, true));
@@ -2378,15 +2663,16 @@ function renderExpediente(){
     return '<article class="doc-item">' +
       '<h3>' + esc(TIPO_ES[d.tipo] || d.tipo) + ' — ' + esc(d.cliente || "Sin cliente") + ' ' +
         (d.ejemplo ? '<span class="ejemplo-tag">EJEMPLO</span>' : '') + '</h3>' +
-      '<p class="doc-meta">' + esc(d.negocio || "") + ' · ' + esc(fmtMonto(d.monto, d.moneda, "es")) +
-        ' · Anticipo ' + esc(fmtMonto(d.anticipo, d.moneda, "es")) +
+      '<p class="doc-meta">' + esc(d.negocio || "") + ' · ' + esc(fmtMontoClaro(d.monto, d.moneda, "es")) +
+        ' · Anticipo ' + esc(fmtMontoClaro(d.anticipo, d.moneda, "es")) +
         ((d.fotos && d.fotos.length) ? ' · ' + d.fotos.length + ' foto(s)' : '') + '</p>' +
       acept +
       '<p><span class="estado ' + estado + '">' + ESTADO_ES[estado] + '</span></p>' +
       '<div class="acciones">' +
         '<button type="button" class="btn chico" data-accion="abrir" data-id="' + esc(d.id) + '">Abrir / editar</button>' +
         '<button type="button" class="btn sec chico" data-accion="link" data-id="' + esc(d.id) + '">Copiar link</button>' +
-        '<button type="button" class="btn wa chico" data-accion="wa" data-id="' + esc(d.id) + '">WhatsApp</button>' +
+        '<a class="btn wa chico" target="_blank" rel="noopener" href="' +
+          esc(urlWhatsApp(d, generarLink(d).link)) + '">WhatsApp</a>' +
         '<button type="button" class="btn sec chico" data-accion="duplicar" data-id="' + esc(d.id) + '">Duplicar</button>' +
         '<button type="button" class="btn peligro chico" data-accion="eliminar" data-id="' + esc(d.id) + '">Eliminar</button>' +
         '<label style="margin:0">Estado <select data-estado="' + esc(d.id) + '" aria-label="Cambiar estado">' + opciones + '</select></label>' +
@@ -2423,15 +2709,10 @@ function accionDoc(accion, id){
     docs = docs.filter(x => x.id !== id);
     guardarDocs(docs); renderExpediente();
     mensaje("Documento eliminado.");
-  } else if(accion === "link" || accion === "wa"){
+  } else if(accion === "link"){
     const r = generarLink(d);
     if(r.fotosExcluidas) mensaje("Ojo: el link va sin fotos (quedan en tu expediente); mándalas aparte por WhatsApp si hace falta.");
-    if(accion === "link"){
-      if(navigator.clipboard) navigator.clipboard.writeText(r.link).then(()=>mensaje("Link copiado."),()=>mensaje("No se pudo copiar.", true));
-    } else {
-      const idioma = d.idioma === "en" ? "en" : "es";
-      window.open("https://wa.me/?text=" + encodeURIComponent(T[idioma].msgEnviar(d, r.link)), "_blank", "noopener");
-    }
+    if(navigator.clipboard) navigator.clipboard.writeText(r.link).then(()=>mensaje("Link copiado."),()=>mensaje("No se pudo copiar.", true));
   }
 }
 $("btn-exportar").addEventListener("click", () => {
