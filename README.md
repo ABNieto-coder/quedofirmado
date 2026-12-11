@@ -1,7 +1,7 @@
 # QuedóFirmado — README
 
 > **Nombre provisional:** verificar marca y dominio antes de vender con este nombre en firme.
-> **Estado:** v2 voz de validación (concierge/semi-manual). Todavía no cobra dentro de la app y no promete ingresos ni validez legal. La voz (dictado y conversación) necesita el link HTTPS: https://abnieto-coder.github.io/quedofirmado/
+> **Estado:** v3 voz natural de validación (concierge/semi-manual). Todavía no cobra dentro de la app y no promete ingresos ni validez legal. La voz (dictado y conversación) necesita el link HTTPS: https://abnieto-coder.github.io/quedofirmado/
 
 ## Qué es
 
@@ -42,6 +42,12 @@ Es un solo archivo HTML sin dependencias ni instalación.
 > Nota: el dictado por voz solo funciona en contextos seguros (`https://` o `localhost`). Con doble clic (`file://`) verás el aviso de archivo local; usa el link HTTPS, el servidor local, o escribe/pega el texto: la extracción automática funciona igual sin dictado. Botón “Probar micrófono” en la pantalla de crear para diagnosticar permiso/navegador.
 
 **Prueba mínima recomendada (5 minutos):** crea una propuesta con datos inventados → genera el link → mándatelo a ti mismo por WhatsApp → ábrelo como cliente → acepta/firma → vuelve y revisa que el expediente muestre el estado actualizado. El checklist completo está en `kit-validacion.md`, sección 9.
+
+## Novedades v3 voz natural
+
+- **Voz natural pregrabada:** las preguntas de “Crear hablando” suenan con voz humana pregrabada (carpeta `audio/`, 14 MP3); solo el resumen con tus datos usa la voz del navegador, eligiendo la mejor voz en español disponible (selector en ajustes con muestra). Progreso “Paso X de 8” visible.
+- **Viñetas profesionales:** el trabajo dictado corrido, sin comas, se ordena solo en viñetas cortas por acción (campo conceptos, resumen, vista cliente y PDF), sin inventar alcance; original en “ver original”.
+- **Flujo corregido:** al decir “sí” en el resumen el link se genera directo, sin pedir nombre otra vez ni reiniciar la conversación; decir “no” permite corregir un solo campo.
 
 ## Novedades v2 voz
 
@@ -86,7 +92,7 @@ Es un solo archivo HTML sin dependencias ni instalación.
 
 ```text
 quedofirmado/
-├── index.html          # App v2 voz en un solo archivo (crear hablando, extracción automática, demo, link, aceptación/firma, expediente local)
+├── index.html          # App v3 en un solo archivo + carpeta audio/ con preguntas pregrabadas (crear hablando, extracción automática, demo, link, aceptación/firma, expediente local)
 ├── README.md           # Este archivo: qué es, cómo probarlo, cómo publicar después y limitaciones
 ├── kit-validacion.md   # Kit de ventas/validación 72 h: mensajes, guion, objeciones, cobro manual, métricas
 ├── prospectos.md       # Lista de prospectos para la validación (material de trabajo interno)

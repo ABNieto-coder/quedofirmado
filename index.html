@@ -104,6 +104,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
 #aviso-file{background:#fdecea;border:2px solid var(--danger);border-radius:var(--radius);padding:14px 18px;margin:16px 0;font-weight:600}
 .conv-panel{background:var(--soft);border:2px solid var(--brand);border-radius:var(--radius);padding:18px;margin:14px 0}
 .conv-panel h3{margin-top:0}
+#conv-progreso{font-weight:750;color:var(--brand-dark);margin:0}
 #conv-pregunta{font-size:1.15rem;font-weight:750}
 #conv-transcripcion{color:var(--muted);font-style:italic;min-height:1.4em}
 #conv-estado{font-weight:650}
@@ -146,7 +147,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
 <!-- ============ LANDING ============ -->
 <section id="view-home">
   <div class="hero">
-    <p class="badge-v2">v2 voz+ · nuevo: crear hablando, sin muletillas</p>
+    <p class="badge-v2">v3 voz natural · viñetas profesionales</p>
     <h1>Que ningún cliente te diga <em>“eso ya estaba incluido”</em>.</h1>
     <p class="lead">Escribe o dicta el trabajo en español, como se lo dirías a tu cuadrilla. QuedóFirmado lo convierte en un link claro —en español o en inglés— para que tu cliente lo acepte desde su celular antes de que empieces.</p>
     <p class="frase">“El cliente pidió cambios a mitad de obra y al final no quiso pagarlos porque ‘ya estaban incluidos’.” Si te ha pasado, esto es para ti.</p>
@@ -238,6 +239,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
       <p class="ayuda">Te pregunto por voz, campo por campo, y tú respondes hablando. También puedes decir “repetir” o “saltar”, o escribir tu respuesta.</p>
       <div id="conv-panel" class="conv-panel oculto no-print" aria-live="polite">
         <h3>🎙 Conversación por voz</h3>
+        <p id="conv-progreso" class="ayuda" aria-live="polite"></p>
         <p id="conv-pregunta"></p>
         <p id="conv-transcripcion"></p>
         <p id="conv-estado"></p>
@@ -246,7 +248,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
           <button type="button" class="btn sec" id="btn-conv-repetir">↻ Repetir</button>
           <button type="button" class="btn sec" id="btn-conv-saltar">Saltar →</button>
           <button type="button" class="btn oculto" id="btn-conv-si">Sí, genera el link</button>
-          <button type="button" class="btn sec oculto" id="btn-conv-no">No, todavía no</button>
+          <button type="button" class="btn sec oculto" id="btn-conv-no">No, corregir algo</button>
           <button type="button" class="btn peligro" id="btn-conv-detener">⏹ Detener</button>
         </div>
         <div class="conv-texto-fila">
@@ -254,6 +256,17 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
           <button type="button" class="btn sec" id="btn-conv-enviar">Enviar</button>
         </div>
       </div>
+      <div class="fila dos no-print">
+        <div>
+          <label for="f-voz">Voz para el resumen hablado <span class="opcional">(ajustes)</span></label>
+          <select id="f-voz"><option value="">Automática (la mejor en español)</option></select>
+        </div>
+        <div>
+          <label aria-hidden="true">&nbsp;</label>
+          <button type="button" class="btn sec" id="btn-voz-muestra">Escuchar muestra</button>
+        </div>
+      </div>
+      <p class="ayuda">Las preguntas fijas suenan con voz grabada; el resumen usa la voz elegida aquí. Tu elección se guarda en este navegador.</p>
       <label for="f-texto">O dicta / escribe el trabajo en español de corrido</label>
       <textarea id="f-texto" placeholder="Ej. Remodelar baño completo: demoler azulejo, instalar regadera nueva y mueble de lavabo. Total 8500, anticipo 3000. No incluye plomería mayor ni permisos."></textarea>
       <div class="acciones">
@@ -341,6 +354,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
           <button type="button" class="btn sec" id="btn-copiar">Copiar link</button>
           <a class="btn wa" id="btn-wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
           <button type="button" class="btn sec" id="btn-vista-cliente">Ver como lo ve el cliente</button>
+          <button type="button" class="btn sec" id="btn-crear-otro">Crear otro documento</button>
         </div>
         <p class="ayuda">El documento queda guardado en tu expediente con estado “enviado”. El link lleva los datos dentro de él: no necesitas cuenta ni servidor.</p>
       </div>
@@ -371,7 +385,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);pad
 
 <footer>
   <p><strong>QuedóFirmado</strong> genera un registro de aceptación entre tú y tu cliente. No es asesoría legal ni sustituye un contrato revisado por un abogado; si el trabajo es grande, vale la pena que un profesional revise tus términos.</p>
-  <p><strong>QuedóFirmado v2 voz+</strong> — crear hablando, limpieza de muletillas del dictado, extracción automática y diagnóstico de micrófono.</p>
+  <p><strong>QuedóFirmado v3 voz natural · viñetas profesionales</strong> — preguntas con voz grabada, conceptos en viñetas claras y link directo al confirmar.</p>
   <p>Nombre e identidad en verificación (marca por verificar). Tus documentos y fotos se guardan localmente en tu navegador; el link del cliente lleva los datos del documento dentro del propio link.</p>
 </footer>
 </main>
@@ -520,7 +534,7 @@ function leerFormulario(){
     whatsapp: $("f-whatsapp").value.trim(),
     idioma: $("f-idioma").value,
     texto: $("f-texto").value.trim(),
-    conceptos: $("f-conceptos").value.split("\n").map(s=>s.trim()).filter(Boolean),
+    conceptos: profesionalizarConceptos($("f-conceptos").value),
     monto: parseFloat($("f-monto").value) || 0,
     anticipo: parseFloat($("f-anticipo").value) || 0,
     moneda: $("f-moneda").value,
@@ -832,6 +846,148 @@ function buscarNumeros(n){
   return frases;
 }
 
+/* ================= v3: conceptos en viñetas profesionales =================
+   profesionalizarConceptos(texto) convierte un dictado corrido (con o sin
+   comas) en viñetas cortas "Infinitivo + objeto breve", sin inventar
+   alcance: divide en cada verbo de oficio conocido y en conectores
+   (y también / además / luego / después / comas / "y" antes de verbo).
+   Quita muletillas (limpiarDictado) y, en la ruta completa, lo ya
+   extraído por parseDictado (cliente, monto, moneda, anticipo,
+   vigencia, exclusiones). El original nunca se pierde: queda en
+   "ver original" (dictado libre e historial de la conversación). */
+const VERBOS_OFICIO = {};
+("remodelar cambiar pintar instalar reparar quitar poner demoler " +
+ "impermeabilizar cablear soldar limpiar entregar construir colocar " +
+ "retirar nivelar pulir barnizar tapizar conectar revisar ajustar armar " +
+ "desarmar mover cargar descargar sembrar podar regar fumigar lavar " +
+ "barrer trapear cocinar hornear decorar fotografiar grabar editar " +
+ "disenar imprimir transportar dejar sellar aplicar montar desmontar " +
+ "lijar resanar aplanar excavar rellenar compactar colar vaciar pegar " +
+ "atornillar clavar perforar cortar medir trazar impermeabilizar " +
+ "desinstalar reinstalar reemplazar renovar ampliar reducir abrir cerrar " +
+ "levantar tumbar vaciar llenar mezclar preparar servir atender " +
+ "mudanza").split(/\s+/).forEach(v => { VERBOS_OFICIO[v] = v; });
+const VERBO_FORMA = {pintando:"pintar", instalando:"instalar",
+  cambiando:"cambiar", reparando:"reparar", limpiando:"limpiar",
+  construyendo:"construir", colocando:"colocar", quitando:"quitar",
+  poniendo:"poner", dejando:"dejar", remodelando:"remodelar",
+  demoliendo:"demoler", entregando:"entregar", moviendo:"mover",
+  disenando:"disenar"};
+function infinitivoOficio(palabra){
+  const n = normalizarTexto(palabra);
+  if(VERBOS_OFICIO[n]) return VERBOS_OFICIO[n];
+  if(VERBO_FORMA[n]) return VERBO_FORMA[n];
+  const m = n.match(/^(.+?)(lo|la|los|las|le|les)$/);
+  if(m && VERBOS_OFICIO[m[1]]) return VERBOS_OFICIO[m[1]];
+  return null;
+}
+function profesionalizarConceptos(texto, opciones){
+  opciones = opciones || {};
+  if(Array.isArray(texto)){
+    const salidaArr = [];
+    texto.forEach(item => profesionalizarConceptos(item, {sinParse:true})
+      .forEach(c => salidaArr.push(c)));
+    return salidaArr;
+  }
+  const crudo = String(texto == null ? "" : texto);
+  if(!crudo.trim()) return [];
+  /* Varias líneas = viñetas ya separadas (campo conceptos / vista
+     cliente): se profesionaliza línea por línea sin fusionarlas. */
+  if(/\n/.test(crudo.trim())){
+    const salida = [];
+    crudo.split(/\n+/).forEach(linea => {
+      profesionalizarConceptos(linea, {sinParse:true}).forEach(c => salida.push(c));
+    });
+    return salida;
+  }
+  if(!opciones.sinParse){
+    /* Ruta completa: parseDictado ya quita cliente/monto/moneda/
+       anticipo/vigencia/exclusiones y devuelve conceptos profesionalizados
+       (su etapa de conceptos llama aquí con sinParse para no recursar). */
+    const limpio = limpiarDictado(crudo);
+    const p = parseDictado(limpio);
+    const extrajoAlgo = p.cliente || p.negocio || p.total != null ||
+      p.anticipo != null || p.moneda || p.vigenciaFecha ||
+      (p.exclusiones && p.exclusiones.length);
+    if(p.conceptos && p.conceptos.length && extrajoAlgo) return p.conceptos.slice();
+    if(p.conceptos && p.conceptos.length)
+      return profesionalizarConceptos(limpio, {sinParse:true});
+    if(p.cliente || p.total != null || p.anticipo != null ||
+       (p.exclusiones && p.exclusiones.length)) return [];
+  }
+  let s = limpiarDictado(crudo);
+  if(!s) return [];
+  s = s.replace(/\s+(?:y\s+)?(?:también|tambien|además|ademas|luego|después|despues|entonces|aparte|por último|por ultimo|finalmente)\s+/gi, ", ");
+  const tokens = s.match(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+(?:[-'][A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]+)?|[,;:]/g) || [];
+  const CONECTORES = {y:1,e:1,tambien:1,ademas:1,luego:1,despues:1,
+    entonces:1,aparte:1,finalmente:1};
+  const RELLENO_INICIO = {quiero:1,quieres:1,necesito:1,necesita:1,hay:1,
+    que:1,se:1,trata:1,de:1,el:1,la:1,trabajo:1,es:1,incluye:1,incluir:1,
+    favor:1,por:1,me:1,te:1,le:1,nos:1,gustaria:1,pidio:1,pide:1,
+    seria:1,conceptos:1,concepto:1,acta:1,propuesta:1,cambio:1,
+    entrega:1,cotizacion:1,presupuesto:1,alcance:1,este:1,esto:1,
+    eh:1,mmm:1,pues:1,bueno:1,osea:1};
+  const COLA_SUAVE = {y:1,e:1,de:1,del:1,la:1,el:1,los:1,las:1,un:1,
+    una:1,unos:1,unas:1,con:1,para:1,en:1,a:1,al:1,por:1};
+  const limpiarSegmento = (palabras, verbo) => {
+    let w = palabras.filter(x => !/^[,;:]$/.test(x));
+    while(w.length && CONECTORES[normalizarTexto(w[0])]) w.shift();
+    if(verbo){
+      let resto = w.slice(1);
+      while(resto.length && CONECTORES[normalizarTexto(resto[0])]) resto.shift();
+      /* "remodelar todo el baño" -> "Remodelar el baño" (sin inventar) */
+      resto = resto.filter((x, i) => {
+        const nx = normalizarTexto(x);
+        if(/^(todo|toda|todos|todas)$/.test(nx) && resto[i+1] &&
+           /^(el|la|los|las|un|una|unos|unas)$/.test(normalizarTexto(resto[i+1])))
+          return false;
+        return true;
+      });
+      const restoN = resto.map(normalizarTexto).join(" ");
+      if(verbo === "dejar" &&
+         /^(limpio|limpia|todo limpio|todo limpia|bien limpio|bien limpia|limpio todo|limpia todo)$/.test(restoN))
+        return "Dejar el área limpia";
+      w = [capitalizar(verbo)].concat(resto);
+    } else {
+      while(w.length && RELLENO_INICIO[normalizarTexto(w[0])]) w.shift();
+      if(!w.length) return "";
+      w[0] = capitalizar(w[0]);
+    }
+    while(w.length > 8) w.pop();               /* objeto breve: máx ~8 */
+    while(w.length > 1 && COLA_SUAVE[normalizarTexto(w[w.length-1])]) w.pop();
+    return w.join(" ").trim();
+  };
+  const indicesVerbo = [];
+  tokens.forEach((t, i) => { if(infinitivoOficio(t)) indicesVerbo.push(i); });
+  const salida = [], vistos = {};
+  const agregar = c => {
+    if(!c || c.length < 3) return;
+    const k = normalizarTexto(c);
+    if(/^(total|anticipo|vigencia|no incluye|propuesta|cambio|entrega|si|no)$/.test(k)) return;
+    if(vistos[k]) return;
+    vistos[k] = 1; salida.push(c);
+  };
+  if(indicesVerbo.length){
+    const previas = tokens.slice(0, indicesVerbo[0])
+      .filter(x => !/^[,;:]$/.test(x));
+    if(previas.length >= 2 &&
+       !previas.every(x => RELLENO_INICIO[normalizarTexto(x)] ||
+                           CONECTORES[normalizarTexto(x)]))
+      agregar(limpiarSegmento(previas, null));
+    indicesVerbo.forEach((idx, j) => {
+      const fin = (j + 1 < indicesVerbo.length) ? indicesVerbo[j+1] : tokens.length;
+      agregar(limpiarSegmento(tokens.slice(idx, fin), infinitivoOficio(tokens[idx])));
+    });
+  } else {
+    let segmento = [];
+    const cerrar = () => { agregar(limpiarSegmento(segmento, null)); segmento = []; };
+    tokens.forEach(t => { if(/^[,;:]$/.test(t)) cerrar(); else segmento.push(t); });
+    cerrar();
+  }
+  return salida;
+}
+window.profesionalizarConceptos = profesionalizarConceptos;
+
 function parseDictado(textoOriginal){
   const original = String(textoOriginal == null ? "" : textoOriginal);
   const n = normalizarTexto(original);
@@ -1103,31 +1259,11 @@ function parseDictado(textoOriginal){
     for(let k = a; k < b && k < chars.length; k++)
       if(",.;\n".indexOf(chars[k]) < 0) chars[k] = " ";
   });
-  const resto = chars.join("")
-    .replace(/\s+y\s+también\s+/gi, ",")
-    .replace(/\s+y\s+tambien\s+/gi, ",")
-    .replace(/\s+también\s+/gi, ",")
-    .replace(/\s+tambien\s+/gi, ",");
-  const vistos = {};
-  resto.split(/[,.;\n•:]+/).forEach(segmento => {
-    segmento.split(/\s+y\s+(?=[a-záéíóúüñ]+(?:ar|er|ir)\b)/i).forEach(parte => {
-      let s = parte.replace(/\s+/g," ").trim();
-      s = s.replace(/^[:\-–—\s]+/,"").replace(/[:\-–—\s]+$/,"");
-      let previo;
-      do{
-        previo = s;
-        s = s.replace(/^(y|e|además|ademas|incluye|incluir|el trabajo es|trabajo|hay que|quiero|quiere|pidió|pidio|necesito|sería|seria|pues sí|pues si|pues no)\s+/i,"").trim();
-      }while(s !== previo);
-      s = s.replace(/\s+(y|e)$/i,"").trim();
-      const sn = normalizarTexto(s);
-      if(s.length < 3) return;
-      if(/^(el trabajo|la propuesta|el cliente|total|anticipo|valido|vigencia|no incluye|sin incluir|propuesta|cambio|entrega|pues si|pues no|si|no)$/.test(sn)) return;
-      if(/^[\d\s$%.,]+$/.test(s)) return;
-      if(vistos[sn]) return;
-      vistos[sn] = 1;
-      r.conceptos.push(capitalizar(s));
-    });
-  });
+  const resto = chars.join("");
+  /* v3: viñetas profesionales (divide por verbos de oficio aunque el
+     dictado venga corrido, sin comas; no repite la oración tal cual) */
+  r.conceptos = profesionalizarConceptos(resto, {sinParse:true})
+    .filter(c => !/^[\d\s$%.,]+$/.test(c));
   return r;
 }
 window.parseDictado = parseDictado;
@@ -1142,7 +1278,7 @@ function aplicarExtraccion(p, opciones){
   /* Campos derivados (conceptos/exclusiones/notas) pasan por la limpieza;
      en listas se quita el punto final que añade a frases largas. */
   const limpiarLinea = t => quizasLimpiar(t).replace(/\.$/, "");
-  const conceptosLimpios = (p.conceptos || []).map(limpiarLinea).filter(Boolean);
+  const conceptosLimpios = profesionalizarConceptos(p.conceptos || []);
   const exclusionesLimpias = (p.exclusiones || []).map(limpiarLinea).filter(Boolean);
   const valores = {
     tipo: p.tipo, cliente: p.cliente, negocio: p.negocio,
@@ -1265,22 +1401,51 @@ function obtenerSR(){
    Comandos: "repetir", "saltar", "detener". */
 const ConversacionVoz = {
   pasos: [
-    {id:"tipo",       pregunta:"¿Qué documento quieres crear: propuesta, cambio extra o acta de entrega?"},
+    {id:"tipo",       pregunta:"¡Hola! Soy QuedóFirmado. ¿Qué documento quieres crear: propuesta, cambio extra o acta de entrega?"},
+    {id:"negocio",    pregunta:"¿Cómo se llama tu negocio o tu nombre? Si prefieres, di: saltar."},
     {id:"cliente",    pregunta:"¿Para qué cliente es? Di su nombre."},
-    {id:"conceptos",  pregunta:"Cuéntame el trabajo: ¿qué incluye? Puedes decir varios conceptos separados por comas."},
+    {id:"conceptos",  pregunta:"Cuéntame el trabajo: ¿qué incluye? Dilo de corrido, como se lo dirías a tu cuadrilla."},
     {id:"monto",      pregunta:"¿Cuál es el monto total y en qué moneda? Por ejemplo: ocho mil quinientos pesos."},
     {id:"anticipo",   pregunta:"¿Cuánto es el anticipo? Puedes decir un monto, un porcentaje, la mitad, o sin anticipo."},
     {id:"exclusiones",pregunta:"¿Qué NO incluye el trabajo? Si todo está incluido, di: nada."},
     {id:"vigencia",   pregunta:"¿Por cuántos días vale el precio? Por ejemplo: siete días. O di una fecha."},
-    {id:"confirmacion",pregunta:"¿Genero el link? Di sí o no."}
+    {id:"confirmacion",pregunta:"¿Genero el link? Di sí o no."},
+    {id:"corregir",   pregunta:"¿Qué quieres corregir? Di: cliente, trabajo, monto, anticipo, qué no incluye, vigencia, negocio o tipo."}
   ],
-  activo:false, indice:0, historial:[], datos:{},
+  activo:false, indice:0, historial:[], datos:{}, corrigiendo:null,
+  /* Progreso visible: 8 pasos de preguntas (tipo..vigencia); el resumen
+     y la corrección se anuncian aparte. */
+  progreso(){
+    const paso = this.pasoActual();
+    if(!paso) return {texto:"", numero:0, total:8, sigue:""};
+    const etiquetas = {tipo:"tipo de documento", negocio:"tu negocio",
+      cliente:"cliente", conceptos:"el trabajo", monto:"monto total",
+      anticipo:"anticipo", exclusiones:"qué no incluye",
+      vigencia:"vigencia", confirmacion:"resumen", corregir:"corregir un dato"};
+    const orden = ["tipo","negocio","cliente","conceptos","monto",
+      "anticipo","exclusiones","vigencia"];
+    const i = orden.indexOf(paso.id);
+    let sigue = "";
+    if(paso.id === "confirmacion") sigue = "si dices sí, genero tu link";
+    else if(paso.id === "corregir") sigue = "corrijo solo ese dato y vuelvo al resumen";
+    else if(i >= 0 && i < orden.length - 1)
+      sigue = "sigue " + etiquetas[orden[i+1]];
+    else if(i === orden.length - 1) sigue = "sigue el resumen";
+    const texto = i >= 0
+      ? "Paso " + (i+1) + " de 8 · " + etiquetas[paso.id] +
+        (sigue ? " · " + sigue : "")
+      : (paso.id === "confirmacion" ? "Resumen final · " + sigue
+                                    : "Corregir · " + sigue);
+    return {texto:texto, numero:i >= 0 ? i+1 : 0, total:8, sigue:sigue};
+  },
   pasoActual(){ return this.pasos[this.indice] || null; },
   iniciar(){
     this.activo = true; this.indice = 0; this.historial = []; this.datos = {};
+    this.corrigiendo = null;
     const p = this.pasoActual();
     this.historial.push({rol:"pregunta", paso:p.id, texto:p.pregunta});
-    return {accion:"preguntar", paso:p.id, pregunta:p.pregunta, aplicado:[]};
+    return {accion:"preguntar", paso:p.id, pregunta:p.pregunta, aplicado:[],
+            progreso:this.progreso()};
   },
   detener(){
     this.activo = false;
@@ -1291,7 +1456,8 @@ const ConversacionVoz = {
     const p = this.pasoActual();
     const pregunta = p.id === "confirmacion"
       ? this.resumenTexto() + " " + p.pregunta : p.pregunta;
-    return {accion:"repetir", paso:p.id, pregunta:pregunta, aplicado:[]};
+    return {accion:"repetir", paso:p.id, pregunta:pregunta, aplicado:[],
+            progreso:this.progreso()};
   },
   saltar(){ return this.procesarRespuesta("saltar"); },
   _aplicar(p, solo){
@@ -1309,33 +1475,52 @@ const ConversacionVoz = {
     if(ok("vigencia") && p.vigenciaDias != null) this.datos.vigenciaDias = p.vigenciaDias;
     return aplicadas;
   },
-  _avanzar(aplicado){
-    this.indice++;
+  _irAConfirmacion(aplicado){
+    this.indice = this.pasos.findIndex(p => p.id === "confirmacion");
     const p = this.pasoActual();
-    if(!p){ this.activo = false; return {accion:"fin", paso:null, aplicado:aplicado}; }
-    if(p.id === "confirmacion"){
-      const resumen = this.resumenTexto();
-      const pregunta = resumen + " " + p.pregunta;
-      this.historial.push({rol:"pregunta", paso:p.id, texto:pregunta});
-      return {accion:"confirmar", paso:p.id, pregunta:pregunta,
-              resumen:resumen, aplicado:aplicado};
+    const resumen = this.resumenTexto();
+    const pregunta = resumen + " " + p.pregunta;
+    this.historial.push({rol:"pregunta", paso:p.id, texto:pregunta});
+    return {accion:"confirmar", paso:p.id, pregunta:pregunta,
+            resumen:resumen, aplicado:aplicado, progreso:this.progreso()};
+  },
+  _avanzar(aplicado){
+    /* Corrección de un solo campo: al responderlo (o saltarlo) se vuelve
+       directo al resumen, sin repetir las demás preguntas. */
+    if(this.corrigiendo){
+      this.corrigiendo = null;
+      return this._irAConfirmacion(aplicado);
     }
+    this.indice++;
+    /* Negocio opcional: si el campo ya tiene valor, ni se pregunta.
+       (En v2 nunca se preguntaba y la validación lo pedía DESPUÉS del
+       "sí", fuera de la conversación: raíz del loop reportado.) */
+    let p = this.pasoActual();
+    if(p && p.id === "negocio" && typeof document !== "undefined" &&
+       $("f-negocio") && $("f-negocio").value.trim()){
+      this.indice++;
+      p = this.pasoActual();
+    }
+    if(!p){ this.activo = false; return {accion:"fin", paso:null, aplicado:aplicado}; }
+    if(p.id === "confirmacion") return this._irAConfirmacion(aplicado);
     this.historial.push({rol:"pregunta", paso:p.id, texto:p.pregunta});
-    return {accion:"preguntar", paso:p.id, pregunta:p.pregunta, aplicado:aplicado};
+    return {accion:"preguntar", paso:p.id, pregunta:p.pregunta,
+            aplicado:aplicado, progreso:this.progreso()};
   },
   _repreguntar(mensaje){
     const p = this.pasoActual();
     const pregunta = mensaje + " " + p.pregunta;
     this.historial.push({rol:"pregunta", paso:p.id, texto:pregunta});
-    return {accion:"repreguntar", paso:p.id, pregunta:pregunta, aplicado:[]};
+    return {accion:"repreguntar", paso:p.id, pregunta:pregunta, aplicado:[],
+            progreso:this.progreso()};
   },
   resumenTexto(){
     const d = this.datos;
     const campo = id => (typeof document !== "undefined" && $(id)) ? $(id).value.trim() : "";
     const tipo = d.tipo || campo("f-tipo") || "propuesta";
     const cliente = d.cliente || campo("f-cliente");
-    const conceptos = (d.conceptos && d.conceptos.length) ? d.conceptos
-      : campo("f-conceptos").split("\n").filter(Boolean);
+    const conceptos = profesionalizarConceptos(
+      (d.conceptos && d.conceptos.length) ? d.conceptos : campo("f-conceptos"));
     const total = d.total != null ? d.total : parseFloat(campo("f-monto"));
     const moneda = d.moneda || campo("f-moneda") || "USD";
     const anticipo = d.anticipo != null ? d.anticipo : parseFloat(campo("f-anticipo"));
@@ -1345,8 +1530,10 @@ const ConversacionVoz = {
     const vigencia = d.vigenciaFecha || campo("f-vigencia");
     let txt = "Resumen: " + (TIPO_ES[tipo] || tipo);
     if(cliente) txt += " para " + cliente;
-    if(conceptos.length) txt += ". Incluye: " + conceptos.join(", ");
-    if(isFinite(total) && total > 0) txt += ". Total " + fmtMonto(total, moneda, "es");
+    /* Cada viñeta como frase propia: el TTS hace pausa entre conceptos */
+    if(conceptos.length) txt += ". Incluye: " + conceptos.join(". ") + ".";
+    if(isFinite(total) && total > 0)
+      txt += (conceptos.length ? " Total " : ". Total ") + fmtMonto(total, moneda, "es");
     if(isFinite(anticipo)) txt += ", anticipo " + fmtMonto(anticipo, moneda, "es");
     if(excl.length) txt += ". No incluye: " + excl.join(", ");
     if(vigencia) txt += ". Vigencia hasta el " + fmtFecha(vigencia, "es");
@@ -1376,13 +1563,40 @@ const ConversacionVoz = {
         this.activo = false;
         return {accion:"no-generar", paso:paso.id, aplicado:[]};
       }
+      if(paso.id === "corregir") return this._irAConfirmacion([]);
       return this._avanzar([]);
     }
 
+    if(paso.id === "corregir"){
+      const campos = [
+        ["exclusiones", /(no incluye|exclusiones|excluido)/],
+        ["anticipo", /anticipo|enganche|deposito/],
+        ["monto", /monto|total|precio|costo/],
+        ["vigencia", /vigencia|fecha|dias/],
+        ["conceptos", /trabajo|conceptos|incluye|alcance/],
+        ["negocio", /negocio|mi nombre|empresa/],
+        ["cliente", /cliente|nombre/],
+        ["tipo", /tipo|documento/]
+      ];
+      const hallado = campos.find(([, re]) => re.test(n));
+      if(!hallado) return this._repreguntar("No entendí qué corregir.");
+      this.corrigiendo = hallado[0];
+      this.indice = this.pasos.findIndex(p => p.id === hallado[0]);
+      const p = this.pasoActual();
+      this.historial.push({rol:"pregunta", paso:p.id, texto:p.pregunta});
+      return {accion:"preguntar", paso:p.id, pregunta:p.pregunta,
+              aplicado:[], corrigiendo:hallado[0], progreso:this.progreso()};
+    }
+
     if(paso.id === "confirmacion"){
-      if(/^(no|todavia no|aun no|espera|esperame|no todavia)\b/.test(n)){
-        this.activo = false;
-        return {accion:"no-generar", paso:paso.id, aplicado:[]};
+      if(/^(no|todavia no|aun no|espera|esperame|no todavia|corregir|quiero corregir)\b/.test(n)){
+        /* "No" ya no cierra ni reinicia: pregunta qué corregir (audio 14),
+           re-pregunta SOLO ese campo y vuelve al resumen. */
+        this.indice = this.pasos.findIndex(p => p.id === "corregir");
+        const p = this.pasoActual();
+        this.historial.push({rol:"pregunta", paso:p.id, texto:p.pregunta});
+        return {accion:"corregir", paso:p.id, pregunta:p.pregunta,
+                aplicado:[], progreso:this.progreso()};
       }
       if(/\b(si|genera|generalo|dale|ok|okey|adelante|claro|correcto|hazlo)\b/.test(n)
          || /^(aja|orale|sale|va)$/.test(nOriginal)){
@@ -1398,6 +1612,15 @@ const ConversacionVoz = {
       if(!p.tipo) return this._repreguntar("No entendí el tipo.");
       return this._avanzar(this._aplicar(p, ["tipo"]));
     }
+    if(paso.id === "negocio"){
+      if(/^(nada|ninguno|sin negocio|no|despues|luego)$/.test(n))
+        return this._avanzar([]);
+      const nombre = p.negocio || tituloNombre(crudo
+        .replace(/^(mi negocio es|el negocio es|se llama|mi nombre es|soy|me llamo|es)\s+/i,"")
+        .replace(/[.,;]+$/,"").trim().split(/\s+/).slice(0,6).join(" "));
+      if(!nombre || nombre.length < 2) return this._repreguntar("No capté el nombre del negocio.");
+      return this._avanzar(this._aplicar({negocio:nombre}, ["negocio"]));
+    }
     if(paso.id === "cliente"){
       if(/^(nada|ninguno|sin cliente|no)$/.test(n)) return this._avanzar([]);
       const nombre = p.cliente || tituloNombre(crudo
@@ -1407,10 +1630,7 @@ const ConversacionVoz = {
       return this._avanzar(this._aplicar({cliente:nombre}, ["cliente"]));
     }
     if(paso.id === "conceptos"){
-      if(!p.conceptos.length){
-        p.conceptos = crudo.split(/[,;\n]+/).map(s => capitalizar(s.trim()))
-          .filter(s => s.length > 2);
-      }
+      if(!p.conceptos.length) p.conceptos = profesionalizarConceptos(crudo);
       if(!p.conceptos.length) return this._repreguntar("No capté el trabajo.");
       if(typeof document !== "undefined" && $("f-texto")){
         const ta = $("f-texto");
@@ -1498,12 +1718,56 @@ const ConversacionVoz = {
 window.ConversacionVoz = ConversacionVoz;
 
 /* ================= UI de voz: TTS + SR ================= */
+/* v3 VOZ NATURAL: las preguntas fijas suenan desde MP3 grabados
+   (audio/NN-nombre.mp3, ruta relativa: funciona en GitHub Pages y en
+   local) y el micrófono solo se abre tras el evento `ended`. Si el MP3
+   falla (error o no arranca en 4 s) se cae a speechSynthesis. El resumen
+   dinámico siempre va por speechSynthesis con la mejor voz en español. */
+const AUDIO_PASOS = {
+  tipo:"audio/01-saludo-tipo.mp3", negocio:"audio/02-negocio.mp3",
+  cliente:"audio/03-cliente.mp3", conceptos:"audio/04-trabajo.mp3",
+  monto:"audio/05-monto.mp3", anticipo:"audio/06-anticipo.mp3",
+  exclusiones:"audio/07-no-incluye.mp3", vigencia:"audio/08-vigencia.mp3",
+  confirmacion:"audio/09-resumen.mp3", generar:"audio/10-genero-link.mp3",
+  listo:"audio/11-listo.mp3", noEntendi:"audio/12-no-entendi.mp3",
+  detenido:"audio/13-detenido.mp3", corregir:"audio/14-corregir.mp3"
+};
+window.AUDIO_PASOS = AUDIO_PASOS;
 let recConversacion = null, recDictado = null, hablarSeq = 0;
+let audioActual = null, escuchasIniciadas = 0;
+window.qfEstadoVoz = () => ({activo:ConversacionVoz.activo,
+  paso:ConversacionVoz.pasoActual() ? ConversacionVoz.pasoActual().id : null,
+  escuchas:escuchasIniciadas, audioEnCurso:!!audioActual,
+  escuchando:!!recConversacion});
+function elegirMejorVoz(voces, preferida){
+  const lista = (voces || []).filter(v => v && /^es([-_]|$)/i.test(v.lang || ""));
+  if(!lista.length) return null;
+  if(preferida){
+    const guardada = lista.find(v => v.name === preferida || v.voiceURI === preferida);
+    if(guardada) return guardada;
+  }
+  const puntaje = v => {
+    const nombre = String(v.name || "").toLowerCase();
+    const lang = String(v.lang || "").toLowerCase();
+    let pts = /^es[-_]mx/.test(lang) ? 30 : /^es[-_]us/.test(lang) ? 20 : 10;
+    if(nombre.indexOf("google español") >= 0 ||
+       nombre.indexOf("google espanol") >= 0 ||
+       nombre.indexOf("google spanish") >= 0) pts += 50;
+    else if(nombre.indexOf("google") >= 0) pts += 20;
+    if(nombre.indexOf("natural") >= 0) pts += 40;
+    if(nombre.indexOf("online") >= 0) pts += 35;
+    if(nombre.indexOf("microsoft") >= 0) pts += 25;
+    return pts;
+  };
+  return lista.slice().sort((a,b) => puntaje(b) - puntaje(a))[0];
+}
+window.elegirMejorVoz = elegirMejorVoz;
+function vozGuardada(){
+  try{ return localStorage.getItem("qf_voz") || ""; }catch(e){ return ""; }
+}
 function vozEspanol(){
   if(!window.speechSynthesis) return null;
-  const voces = speechSynthesis.getVoices() || [];
-  return voces.find(v => /^es[-_]MX/i.test(v.lang))
-      || voces.find(v => /^es/i.test(v.lang)) || null;
+  return elegirMejorVoz(speechSynthesis.getVoices() || [], vozGuardada());
 }
 if(window.speechSynthesis) speechSynthesis.getVoices();
 function hablar(texto, alTerminar){
@@ -1514,19 +1778,94 @@ function hablar(texto, alTerminar){
   try{
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texto);
-    u.lang = "es-MX"; u.rate = 0.98;
+    u.lang = "es-MX"; u.rate = 0.98; u.pitch = 1.0;
     const v = vozEspanol();
-    if(v) u.voice = v;
+    if(v){ u.voice = v; if(v.lang) u.lang = v.lang; }
     u.onend = terminar; u.onerror = terminar;
     speechSynthesis.speak(u);
     setTimeout(terminar, Math.max(4000, texto.length * 140));
   }catch(e){ terminar(); }
 }
+function detenerAudioActual(){
+  if(audioActual){
+    try{ audioActual.pause(); }catch(e){}
+    audioActual = null;
+  }
+}
 function detenerEscucha(){
   hablarSeq++;
-  if(recConversacion){ try{ recConversacion.abort(); }catch(e){} recConversacion = null; }
+  detenerAudioActual();
+  [recConversacion, recDictado].forEach(rec => {
+    if(rec){ rec._qfIntencional = true; try{ rec.abort(); }catch(e){} }
+  });
+  recConversacion = null;
   if(window.speechSynthesis) speechSynthesis.cancel();
 }
+function reproducirAudioPaso(clave, textoFallback, alTerminar, opciones){
+  opciones = opciones || {};
+  const seq = ++hablarSeq;
+  let resuelto = false;
+  const terminar = () => {
+    if(resuelto || seq !== hablarSeq) return;
+    resuelto = true;
+    if(alTerminar) alTerminar();
+  };
+  const fallback = () => {
+    if(resuelto || seq !== hablarSeq) return;
+    resuelto = true;
+    detenerAudioActual();
+    hablar(textoFallback, alTerminar);
+  };
+  const src = AUDIO_PASOS[clave];
+  if(!src || typeof Audio === "undefined"){ fallback(); return; }
+  let audio;
+  try{ audio = new Audio(src); }catch(e){ fallback(); return; }
+  audioActual = audio;
+  try{ audio.preload = "auto"; }catch(e){}
+  let empezo = false;
+  const temporizador = setTimeout(() => { if(!empezo) fallback(); },
+    opciones.timeoutMs || 4000);
+  const alEmpezar = () => { empezo = true; clearTimeout(temporizador); };
+  audio.onplaying = alEmpezar;
+  audio.oncanplay = alEmpezar;
+  audio.onended = () => {
+    clearTimeout(temporizador);
+    if(audioActual === audio) audioActual = null;
+    terminar();
+  };
+  audio.onerror = () => { clearTimeout(temporizador); fallback(); };
+  try{
+    const promesa = audio.play();
+    if(promesa && promesa.catch)
+      promesa.catch(() => { clearTimeout(temporizador); fallback(); });
+  }catch(e){ clearTimeout(temporizador); fallback(); }
+}
+window.reproducirAudioPaso = reproducirAudioPaso;
+/* Selector de voz en ajustes: lista voces es, guarda en qf_voz */
+function poblarVoces(){
+  const sel = (typeof document !== "undefined") ? $("f-voz") : null;
+  if(!sel || !window.speechSynthesis) return;
+  const voces = (speechSynthesis.getVoices() || [])
+    .filter(v => /^es([-_]|$)/i.test(v.lang || ""));
+  const guardada = vozGuardada();
+  sel.innerHTML = '<option value="">Automática (la mejor en español)</option>' +
+    voces.map(v => '<option value="' + esc(v.name) + '">' +
+      esc(v.name) + " (" + esc(v.lang) + ")</option>").join("");
+  sel.value = voces.some(v => v.name === guardada) ? guardada : "";
+}
+(function initSelectorVoz(){
+  const sel = $("f-voz"), btn = $("btn-voz-muestra");
+  if(sel && sel.addEventListener) sel.addEventListener("change", () => {
+    try{ localStorage.setItem("qf_voz", sel.value || ""); }catch(e){}
+  });
+  if(btn && btn.addEventListener) btn.addEventListener("click", () => {
+    detenerEscucha();
+    hablar("Hola, soy QuedóFirmado. Así se escuchará el resumen de tu documento.", null);
+  });
+  poblarVoces();
+  if(window.speechSynthesis)
+    speechSynthesis.onvoiceschanged = poblarVoces;
+})();
 function renderHistorialConv(){
   const zona = $("conv-historial");
   if(!zona) return;
@@ -1542,25 +1881,65 @@ function estadoConv(texto){ const e = $("conv-estado"); if(e) e.textContent = te
 function mostrarPreguntaConv(pregunta){
   const q = $("conv-pregunta");
   if(q) q.textContent = pregunta;
+  const prog = $("conv-progreso");
+  if(prog) prog.textContent = ConversacionVoz.activo
+    ? ConversacionVoz.progreso().texto : prog.textContent;
   const paso = ConversacionVoz.pasoActual();
   const esConfirm = ConversacionVoz.activo && paso && paso.id === "confirmacion";
   $("btn-conv-si").classList.toggle("oculto", !esConfirm);
   $("btn-conv-no").classList.toggle("oculto", !esConfirm);
   renderHistorialConv();
 }
-function preguntarYEscuchar(pregunta){
-  mostrarPreguntaConv(pregunta);
+function cerrarPanelConversacion(textoPregunta, textoEstado, textoProgreso){
+  /* Cierre total del modo conversación: sin SR, sin TTS de preguntas y
+     sin botones de respuesta. Solo se reabre a mano ("Crear hablando"
+     o "Crear otro documento"). */
+  ConversacionVoz.activo = false;
+  ConversacionVoz.corrigiendo = null;
+  const q = $("conv-pregunta"); if(q && textoPregunta) q.textContent = textoPregunta;
+  const prog = $("conv-progreso"); if(prog && textoProgreso) prog.textContent = textoProgreso;
+  if(textoEstado) estadoConv(textoEstado);
+  ["btn-conv-si","btn-conv-no"].forEach(id => $(id).classList.add("oculto"));
+  ["btn-conv-repetir","btn-conv-saltar","btn-conv-detener",
+   "btn-conv-enviar","conv-texto"].forEach(id => { $(id).disabled = true; });
+  $("btn-conversacion").disabled = false;
+  renderHistorialConv();
+}
+function preguntarYEscuchar(r){
+  /* r = resultado de ConversacionVoz; se acepta texto por compatibilidad */
+  if(typeof r === "string") r = {accion:"preguntar",
+    paso:ConversacionVoz.pasoActual() ? ConversacionVoz.pasoActual().id : null,
+    pregunta:r};
+  mostrarPreguntaConv(r.pregunta);
   const SR = obtenerSR();
-  if(!SR){
-    estadoConv("Este navegador no soporta reconocimiento de voz aquí" +
-      (location.protocol === "file:" ? " (estás en archivo local; el dictado necesita el link HTTPS)" : "") +
-      ". Escribe tu respuesta abajo o usa el micrófono de tu teclado en ese cuadro.");
-    hablar(pregunta, null);
-    const inp = $("conv-texto"); if(inp) inp.focus();
-    return;
-  }
+  const paso = ConversacionVoz.pasoActual();
+  const preguntaPaso = paso ? paso.pregunta : r.pregunta;
+  const alTerminarPregunta = () => {
+    if(!ConversacionVoz.activo) return;   /* nunca reabrir tras cerrar */
+    if(!SR){
+      estadoConv("Este navegador no soporta reconocimiento de voz aquí" +
+        (location.protocol === "file:" ? " (estás en archivo local; el dictado necesita el link HTTPS)" : "") +
+        ". Escribe tu respuesta abajo o usa el micrófono de tu teclado en ese cuadro.");
+      const inp = $("conv-texto"); if(inp) inp.focus();
+      return;
+    }
+    escucharRespuesta();
+  };
   estadoConv("Preguntando…");
-  hablar(pregunta, () => escucharRespuesta());
+  if(r.accion === "repreguntar"){
+    /* 12 no-entendí y luego la pregunta del paso; micrófono al final */
+    reproducirAudioPaso("noEntendi", "No entendí.", () =>
+      reproducirAudioPaso(r.paso, preguntaPaso, alTerminarPregunta));
+  } else if(r.accion === "corregir" || r.paso === "corregir"){
+    reproducirAudioPaso("corregir", preguntaPaso, alTerminarPregunta);
+  } else if(r.accion === "confirmar" || r.paso === "confirmacion"){
+    /* 09 intro grabada y luego el resumen dinámico por TTS (con pausas
+       por viñeta), esperando a que termine antes de escuchar. */
+    reproducirAudioPaso("confirmacion", "Este es el resumen de tu documento.", () =>
+      hablar(r.pregunta, alTerminarPregunta));
+  } else {
+    reproducirAudioPaso(r.paso, preguntaPaso, alTerminarPregunta);
+  }
 }
 function escucharRespuesta(){
   const SR = obtenerSR();
@@ -1571,6 +1950,7 @@ function escucharRespuesta(){
   let recibioFinal = false, huboError = false;
   estadoConv("🎙 Escuchando… responde ahora (o di “repetir” / “saltar”).");
   rec.onresult = ev => {
+    if(rec._qfIntencional) return;
     let interim = "", final = "";
     for(let i = ev.resultIndex; i < ev.results.length; i++){
       if(ev.results[i].isFinal) final += ev.results[i][0].transcript;
@@ -1581,19 +1961,24 @@ function escucharRespuesta(){
     if(final.trim()){ recibioFinal = true; manejarRespuestaConv(final.trim(), {esDictado:true}); }
   };
   rec.onerror = ev => {
+    /* Abortar a propósito (respuesta recibida / detener / generar) no es
+       un error para el usuario: en v2 este "aborted" pisaba el estado y
+       parecía que el audio dejaba de funcionar. */
+    if(rec._qfIntencional) return;
     huboError = true;
-    estadoConv(traducirErrorVoz(ev.error));
-    if(ev.error === "not-allowed" || ev.error === "service-not-allowed"){
-      const inp = $("conv-texto"); if(inp) inp.focus();
-    }
+    estadoConv(traducirErrorVoz(ev.error) +
+      " Sigues en el mismo paso: escribe tu respuesta abajo o toca “Repetir”.");
+    const inp = $("conv-texto"); if(inp) inp.focus();
   };
   rec.onend = () => {
     if(recConversacion === rec) recConversacion = null;
+    if(rec._qfIntencional) return;
     if(ConversacionVoz.activo && !recibioFinal && !huboError)
       estadoConv("No te escuché. Toca “Repetir” para intentarlo o escribe tu respuesta.");
   };
-  try{ rec.start(); }
-  catch(e){ estadoConv(traducirErrorVoz("aborted")); }
+  try{ rec.start(); escuchasIniciadas++; }
+  catch(e){ estadoConv(traducirErrorVoz("aborted") +
+    " Escribe tu respuesta abajo o toca “Repetir”."); }
 }
 function manejarRespuestaConv(texto, opciones){
   detenerEscucha();
@@ -1601,44 +1986,74 @@ function manejarRespuestaConv(texto, opciones){
   const r = ConversacionVoz.procesarRespuesta(texto, opciones);
   renderHistorialConv();
   if(r.accion === "preguntar" || r.accion === "confirmar" ||
-     r.accion === "repreguntar" || r.accion === "repetir"){
-    preguntarYEscuchar(r.pregunta);
+     r.accion === "repreguntar" || r.accion === "repetir" ||
+     r.accion === "corregir"){
+    preguntarYEscuchar(r);
   } else if(r.accion === "generar"){
-    estadoConv("Generando tu link…");
-    $("btn-conversacion").disabled = false;
+    /* Tras el "sí": link DIRECTO, conversación cerrada y micrófono que
+       no se reabre. Nada de pedir nombre ni reiniciar preguntas. */
     generarDesdeConversacion();
   } else if(r.accion === "no-generar"){
-    estadoConv("Listo, no generé el link. Revisa los campos y genera cuando quieras.");
-    hablar("Listo, no generé el link. Revisa los campos y genera cuando quieras.", null);
-    $("btn-conversacion").disabled = false;
+    cerrarPanelConversacion("No generé el link.",
+      "Listo, no generé el link. Revisa los campos y genera cuando quieras.",
+      "Conversación cerrada");
+    reproducirAudioPaso("detenido",
+      "Listo, no generé el link. Revisa los campos y genera cuando quieras.", null);
   } else {
-    estadoConv("Conversación detenida. Tus respuestas quedaron en los campos.");
-    $("btn-conversacion").disabled = false;
+    cerrarPanelConversacion("Conversación detenida.",
+      "Conversación detenida. Tus respuestas quedaron en los campos.",
+      "Conversación cerrada");
+    reproducirAudioPaso("detenido",
+      "Conversación detenida. Tus respuestas quedaron en los campos.", null);
   }
 }
 function generarDesdeConversacion(){
+  detenerEscucha();   /* SR + TTS + audio de pregunta: todo detenido */
+  /* El negocio es opcional (paso saltable): ya no bloquea el link ni se
+     pide después del "sí" (esa era la raíz del loop de v2). */
   const faltan = [];
-  if(!$("f-negocio").value.trim()) faltan.push(["tu negocio o tu nombre", "f-negocio"]);
   if(!$("f-cliente").value.trim()) faltan.push(["el nombre del cliente", "f-cliente"]);
   if(!$("f-conceptos").value.trim()) faltan.push(["los conceptos", "f-conceptos"]);
   if(!(parseFloat($("f-monto").value) > 0)) faltan.push(["el monto total", "f-monto"]);
   if(faltan.length){
     const txt = "Casi listo: falta " + faltan.map(f => f[0]).join(", ") +
-      ". Llénalo y toca “Generar link del cliente”.";
-    estadoConv(txt); mensaje(txt, true); hablar(txt, null);
+      ". Llénalo a mano y toca “Generar link del cliente”. " +
+      "La conversación ya se cerró: no se reinicia sola.";
+    cerrarPanelConversacion("Falta un dato para generar el link.", txt,
+      "Conversación cerrada");
+    mensaje(txt, true);
     $(faltan[0][1]).focus();
     return;
   }
   $("btn-generar").click();
   const zona = $("link-zona");
+  const generado = zona && !zona.classList.contains("oculto") &&
+    $("link-out").textContent.indexOf("#d=") >= 0;
+  if(!generado){
+    cerrarPanelConversacion("Revisa los campos para generar el link.",
+      "No se pudo generar el link; revisa el aviso y los campos. " +
+      "La conversación ya se cerró: no se reinicia sola.",
+      "Conversación cerrada");
+    return;
+  }
+  cerrarPanelConversacion("¡Listo! Tu link está abajo.",
+    "✅ Link generado. Cópialo o mándalo por WhatsApp. " +
+    "Para otro documento toca “Crear otro documento”.",
+    "Completado · link listo");
   if(zona) zona.scrollIntoView({behavior:"smooth", block:"center"});
+  /* Anuncios finales 10 y 11, sin reabrir el micrófono jamás. */
+  reproducirAudioPaso("generar", "Genero tu link.", () =>
+    reproducirAudioPaso("listo",
+      "¡Listo! Tu link está abajo, listo para copiar o mandar por WhatsApp.", null));
 }
 function iniciarConversacionUI(){
   detenerEscucha();
   $("conv-panel").classList.remove("oculto");
   $("btn-conversacion").disabled = true;
+  ["btn-conv-repetir","btn-conv-saltar","btn-conv-detener",
+   "btn-conv-enviar","conv-texto"].forEach(id => { $(id).disabled = false; });
   const r = ConversacionVoz.iniciar();
-  preguntarYEscuchar(r.pregunta);
+  preguntarYEscuchar(r);
   $("conv-panel").scrollIntoView({behavior:"smooth", block:"center"});
 }
 (function initConversacionUI(){
@@ -1655,16 +2070,25 @@ function iniciarConversacionUI(){
   $("btn-conv-detener").addEventListener("click", () => {
     detenerEscucha();
     ConversacionVoz.detener();
-    estadoConv("Conversación detenida. Tus respuestas quedaron en los campos.");
-    $("btn-conversacion").disabled = false;
+    cerrarPanelConversacion("Conversación detenida.",
+      "Conversación detenida. Tus respuestas quedaron en los campos.",
+      "Conversación cerrada");
+    reproducirAudioPaso("detenido",
+      "Conversación detenida. Tus respuestas quedaron en los campos.", null);
   });
   const enviarTexto = () => {
     const inp = $("conv-texto");
     const v = inp.value.trim();
     if(!v) return;
+    if(!ConversacionVoz.activo){
+      /* En v2 esto REINICIABA la conversación desde cero y descartaba lo
+         escrito (el loop tras generar). Ahora no se reinicia nada solo. */
+      estadoConv("La conversación ya está cerrada y no se reinicia sola. " +
+        "Toca “Crear hablando” si quieres empezar otra, o llena los campos a mano.");
+      return;
+    }
     inp.value = "";
-    if(!ConversacionVoz.activo) iniciarConversacionUI();
-    else manejarRespuestaConv(v, {manual:true});
+    manejarRespuestaConv(v, {manual:true});
   };
   $("btn-conv-enviar").addEventListener("click", enviarTexto);
   $("conv-texto").addEventListener("keydown", ev => {
@@ -1840,7 +2264,8 @@ function generarLink(doc){
   return {link:link, fotosExcluidas:fotosExcluidas, fotosIncluidas:conFotos};
 }
 function validarDoc(doc){
-  if(!doc.negocio) return "Escribe tu negocio o tu nombre.";
+  /* Negocio opcional (v3): el paso de voz es saltable y el link no debe
+     bloquearse pidiendo el nombre después de confirmar. */
   if(!doc.cliente) return "Escribe el nombre del cliente.";
   if(!doc.conceptos.length) return "Agrega al menos un concepto (uno por línea).";
   if(!(doc.monto > 0)) return "Escribe el monto total.";
@@ -1848,7 +2273,16 @@ function validarDoc(doc){
   return null;
 }
 $("btn-generar").addEventListener("click", () => {
+  if(typeof detenerEscucha === "function") detenerEscucha();
+  if(ConversacionVoz.activo && typeof cerrarPanelConversacion === "function")
+    cerrarPanelConversacion("Generando tu link…",
+      "Conversación cerrada al generar el link.", "Completado · link listo");
   extraerDelTexto(true);
+  /* Campo conceptos en viñetas profesionales antes de generar (editable:
+     el usuario ve el resultado y puede ajustarlo y regenerar). */
+  if($("f-conceptos").value.trim())
+    $("f-conceptos").value =
+      profesionalizarConceptos($("f-conceptos").value).join("\n");
   const doc = leerFormulario();
   const err = validarDoc(doc);
   if(err){ mensaje(err, true); return; }
@@ -1902,6 +2336,19 @@ $("btn-guardar").addEventListener("click", () => {
   currentId = doc.id;
   upsertDoc(doc);
   mensaje("Borrador guardado en tu expediente.");
+});
+$("btn-crear-otro").addEventListener("click", () => {
+  /* Solo manual: conserva negocio/WhatsApp/moneda/idioma para el
+     siguiente documento y limpia el resto. Nunca se dispara solo. */
+  if(typeof detenerEscucha === "function") detenerEscucha();
+  const negocio = $("f-negocio").value, whatsapp = $("f-whatsapp").value;
+  const moneda = $("f-moneda").value, idioma = $("f-idioma").value;
+  llenarFormulario({tipo:"propuesta", idioma:idioma, moneda:moneda,
+    negocio:negocio, whatsapp:whatsapp});
+  $("conv-panel").classList.add("oculto");
+  mostrarVista("creador");
+  mensaje("Documento nuevo en blanco. Toca “Crear hablando” cuando quieras.");
+  $("btn-conversacion").focus();
 });
 $("btn-nuevo").addEventListener("click", () => {
   llenarFormulario({tipo:"propuesta", idioma:"es", moneda:"USD"});
@@ -2078,7 +2525,8 @@ function renderCliente(){
       "<h1>" + esc(t[d.tipo] || t.propuesta) + "</h1>" +
       "<p>" + t.para + ": <strong>" + esc(d.cliente || "") + "</strong></p>" +
       "<p class='ayuda'>" + t.descNota + "</p>" +
-      "<h3>" + t.incluye + "</h3>" + lista(d.conceptos) +
+      "<h3>" + t.incluye + "</h3>" +
+        lista(profesionalizarConceptos(d.conceptos || [])) +
       ((d.noIncluye && d.noIncluye.length) ? "<h3>" + t.noIncluye + "</h3>" + lista(d.noIncluye) : "") +
       (d.notas ? "<h3>" + t.notas + "</h3><p>" + esc(d.notas) + "</p>" : "") +
       fotos +
